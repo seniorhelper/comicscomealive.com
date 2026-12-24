@@ -89,7 +89,7 @@ CCA.form=(form)=>{const t0=Date.now();let human=false;const mark=()=>{human=true
   const d=form.dataset;const who=atob(d.a)+String.fromCharCode(64)+d.b.split('|').map(x=>atob(x)).join('');
   fd.delete('_honey');fd.append('_captcha','false');fd.append('_template','table');
   say('Sending...','');const btn=form.querySelector('[type=submit]');if(btn)btn.disabled=true;
-  try{const r=await fetch('https://formsubmit.co/ajax/'+who,{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
+  try{const r=await fetch('https://clients.eyetoad.com/lead/send.php',{method:'POST',body:fd,headers:{Accept:'application/json'}});const j=await r.json().catch(()=>({}));
    if(r.ok&&String(j.success)==='true'){say('KAPOW! Sent. We will get back to you soon.','ok');form.reset();SND.win()}
    else say('Your message was sent, but we could not confirm delivery. If you do not hear back in a day or two, call 1-800-481-8638.','warn')}
   catch(err){say('Oops, that did not go through. Please call 1-800-481-8638 or try again in a minute.','bad')}
