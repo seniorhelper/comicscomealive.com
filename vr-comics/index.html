@@ -40,6 +40,19 @@
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> / <span>VR Comics</span></nav>
 <main id="main">
 <style>
+.si-new{border:5px solid #000;box-shadow:8px 8px 0 #000;background:var(--yel);padding:16px 18px 18px;margin:6px 0 26px}
+.si-new .kick{display:inline-block;font-family:var(--D);font-size:18px;letter-spacing:.08em;background:var(--red);color:#fff;border:3px solid #000;padding:3px 10px;transform:rotate(-2deg)}
+.si-new h2{font-family:var(--D);font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1;letter-spacing:.02em;margin:10px 0 6px}
+.si-new p{margin:0 0 12px;font-size:18px;max-width:64ch}
+.si-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:12px 0 16px}
+.si-card{display:block;border:4px solid #000;box-shadow:5px 5px 0 #000;background:#fff;color:#000;text-decoration:none}
+.si-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid #000;background:#ddd}
+.si-card b{display:block;font-family:var(--D);font-weight:400;font-size:24px;letter-spacing:.03em;padding:9px 12px 0}
+.si-card span{display:block;padding:3px 12px 11px;font-size:16px;line-height:1.35}
+.si-stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.si-stills figure{margin:0;border:4px solid #000;background:#fff;box-shadow:4px 4px 0 #000}
+.si-stills img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.si-stills figcaption{font-size:14px;line-height:1.3;padding:6px 9px;border-top:3px solid #000}
 .vr-top{padding:20px 0 10px}
 .vr-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .vr-tabs button{font-family:var(--D);font-size:22px;letter-spacing:.04em;border:4px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:8px 14px;cursor:pointer}
@@ -55,6 +68,22 @@
 </style>
 <div class="wrap vr-top">
  <h1 class="h1">VR Comics: Step Inside the Story</h1>
+</div>
+<div class="wrap" style="padding-top:20px">
+ <div class="si-new">
+  <span class="kick">NEW! MADE FOR VR HEADSETS</span>
+  <h2>Step Inside: comics that wrap around you</h2>
+  <p>Open the big book, pick a panel and you are in it. Read sitting down in a VR headset with your hands, your eyes or a controller. It also plays on any phone or computer.</p>
+  <div class="si-grid">
+   <a class="si-card" href="/vr-comics/play/?comic=fluffles"><img src="/vr-comics/play/assets/covers/fluffles.jpg" alt="Fluffles the guinea pig on his cushion, saying wheek, in the VR comic Fluffles and the Hay Fort" width="800" height="450"><b>Fluffles and the Hay Fort</b><span>Shrink to guinea pig size, pet Fluffles, feed him and build a fort. For little readers.</span></a>
+   <a class="si-card" href="/vr-comics/play/?comic=zman"><img src="/vr-comics/play/assets/covers/zman.jpg" alt="Z-Man flying over a bright comic city beside falling groceries, in the VR comic Z-Man and the Couch Cape Caper" width="800" height="450"><b>Z-Man and the Couch Cape Caper</b><span>Your couch gets a cape. Catch the groceries and help Z-Man lift a truck.</span></a>
+   <a class="si-card" href="/vr-comics/play/?comic=yogurt"><img src="/vr-comics/play/assets/covers/yogurt.jpg" alt="A flashlight beam on a fridge note in a dark breakroom, in the VR comic The Yogurt Job: Lights Out" width="800" height="450"><b>The Yogurt Job: Lights Out</b><span>Sweep your flashlight around a midnight breakroom and crack the case.</span></a>
+  </div>
+  <a class="btn red" href="/vr-comics/play/">Open the big book</a>
+ </div>
+</div>
+<div class="wrap vr-top" style="padding-top:0">
+ <h2 class="h2">3D adventures you walk around</h2>
  <p class="lede">3D choose-your-own-adventure comics. Walk around, look for clues, and pick what happens next. Your choices change the ending.</p>
  <div class="vr-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-t="frank">The Yogurt Job (noir mystery)</button><button type="button" role="tab" aria-selected="false" data-t="kablam">Kablam's Sky Adventure</button></div>
 </div>
@@ -76,6 +105,18 @@
   <p class="help"><b>How to play:</b> pick a choice at the bottom of the scene. Walk around each stop with the joystick or arrow keys. There are 27 different ways to reach an ending.</p>
  </div>
 </div>
+<section><div class="wrap copy">
+ <h2 class="h2">A look inside the new VR comics</h2>
+ <div class="si-stills">
+  <figure><img src="/images/vr/f2.jpg" alt="Fluffles the guinea pig eating a snack next to a floating carrot and hay" width="960" height="540" loading="lazy"><figcaption>Snack time. Each snack comes with a real guinea pig fact.</figcaption></figure>
+  <figure><img src="/images/vr/f4.jpg" alt="Fluffles resting in the doorway of a fort made of hay bales at sunset" width="960" height="540" loading="lazy"><figcaption>The hay fort you stack bale by bale.</figcaption></figure>
+  <figure><img src="/images/vr/z1.jpg" alt="Z-Man hovering in a living room asking for a high five" width="960" height="540" loading="lazy"><figcaption>Z-Man drops in and asks for a high five.</figcaption></figure>
+  <figure><img src="/images/vr/z3.jpg" alt="Z-Man holding a moving truck in the air while a duck family crosses the street" width="960" height="540" loading="lazy"><figcaption>One truck up, one duck family across.</figcaption></figure>
+  <figure><img src="/images/vr/y1b.jpg" alt="A flashlight beam showing a sticky spoon on a breakroom table with numbered clue markers" width="960" height="540" loading="lazy"><figcaption>Three clues hide in the dark.</figcaption></figure>
+  <figure><img src="/images/vr/y2.jpg" alt="Detective Frank in a trench coat holding a yogurt cup and a spoon with the lights on" width="960" height="540" loading="lazy"><figcaption>Case closed. Do not tell Linda.</figcaption></figure>
+ </div>
+ <p><a class="btn go" href="/vr-comics/play/">Step inside now</a></p>
+</div></section>
 <section><div class="wrap copy">
  <h2 class="h2">Interactive comics you can walk into</h2>
  <p>These VR comics turn classic comic panels into 3D scenes. In The Yogurt Job, a hard-boiled detective sweeps his flashlight across a midnight breakroom looking for the yogurt thief. In Kablam's Sky Adventure, a very determined superhero tries to reach the moon, and you decide how. Both work on phones, tablets, computers and WebXR VR headsets.</p>

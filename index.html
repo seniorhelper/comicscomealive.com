@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Comics Come Alive | Animated Comics and Kids Games</title>
-<meta name="description" content="Free animated comics, newspaper funnies, 3D choose-your-own-adventure worlds and educational games for kids. Family friendly and original.">
+<meta name="description" content="Free comics you can step inside in VR or on any screen, plus animated strips, newspaper funnies and learning games for kids. Family friendly.">
 <link rel="canonical" href="https://comicscomealive.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Comics Come Alive">
@@ -83,12 +83,58 @@
 @media(max-width:800px){.ages{grid-template-columns:1fr}.ages a{border-right:0;border-bottom:4px solid #000}.ages a:last-child{border-bottom:0}}
 </style>
 
+<style>
+.sx{padding:22px 0 8px;overflow-x:clip}
+.sx .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center}
+.sx-kick{display:inline-block;font-family:var(--D);font-size:19px;letter-spacing:.08em;background:var(--red);color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:4px 11px 3px;margin:0 0 14px;transform:rotate(-2deg)}
+.sx h1{font-family:var(--D);font-weight:400;font-size:clamp(42px,6.3vw,88px);line-height:.92;letter-spacing:.02em;margin:0;color:var(--yel);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--red),9px 9px 0 #000}
+.sx h1 span{display:block;white-space:nowrap}
+.sx h1 .in{color:#fff;text-shadow:5px 5px 0 var(--blue),9px 9px 0 #000;transform:rotate(-2.5deg);transform-origin:left center;animation:sxpunch .6s .25s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sxpunch{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+.sx-sub{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:18px 0 0;max-width:30ch}
+.sx .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sx .cta .btn{font-size:clamp(22px,2.6vw,28px);padding:11px 20px 9px}
+.sx-stage{position:relative;display:block;aspect-ratio:13/10;width:100%;max-width:640px;justify-self:center;perspective:900px;text-decoration:none;--mx:0;--my:0}
+.sx-book{position:absolute;inset:9% 6% 12% 6%;border:5px solid #000;box-shadow:10px 10px 0 #000;background:#FFD91A url(/images/hero/book.jpg) center/cover;transform:rotateY(calc(var(--mx)*-7deg)) rotateX(calc(var(--my)*5deg)) rotate(-2deg);transition:transform .25s ease-out}
+.sx-book::after{content:"";position:absolute;inset:0;background:var(--dot);background-size:7px 7px;mix-blend-mode:multiply;opacity:.28}
+.sx-z,.sx-f{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(7px 9px 0 rgba(0,0,0,.32))}
+.sx-z{width:39%;right:-3%;top:-7%;transform:translate(calc(var(--mx)*22px),calc(var(--my)*16px));animation:sxfly 1s .35s cubic-bezier(.2,1.4,.4,1) both,sxbob 3.2s 1.4s ease-in-out infinite}
+.sx-f{width:47%;left:-5%;bottom:-3%;transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-9px));animation:sxup .8s .7s cubic-bezier(.2,1.5,.4,1) both,sxsniff 4s 1.6s ease-in-out infinite}
+@keyframes sxfly{from{transform:translate(-110%,60%) scale(.25) rotate(-25deg);opacity:0}}
+@keyframes sxbob{50%{margin-top:-10px}}
+@keyframes sxup{from{transform:translateY(70%) scale(.6);opacity:0}}
+@keyframes sxsniff{0%,100%{rotate:0deg}45%{rotate:-2.2deg}55%{rotate:1.5deg}}
+.sx-w{position:absolute;font-family:var(--D);letter-spacing:.03em;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;pointer-events:none;animation:sxstamp .45s cubic-bezier(.2,1.7,.4,1) both}
+.sx-w.a{left:42%;bottom:13%;font-size:clamp(26px,4.4vw,52px);color:#FF7AB8;rotate:-7deg;animation-delay:1.25s}
+.sx-w.b{right:33%;top:1%;font-size:clamp(28px,4.8vw,58px);color:var(--yel);rotate:6deg;animation-delay:1s}
+@keyframes sxstamp{from{scale:3;opacity:0}}
+.sx-tap{position:absolute;right:3%;bottom:2%;font-family:var(--D);font-size:clamp(16px,2vw,21px);letter-spacing:.05em;color:#000;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 11px 4px}
+.sx-stage:hover .sx-tap,.sx-stage:focus-visible .sx-tap{background:var(--yel)}
+@media(max-width:900px){.sx{padding-top:14px}.sx .wrap{grid-template-columns:1fr;gap:20px}.sx-sub{margin-top:12px}.sx .cta{margin-top:14px}.sx-stage{max-width:520px}}
+@media(prefers-reduced-motion:reduce){.sx h1 .in,.sx-z,.sx-f,.sx-w{animation:none}.sx-book{transition:none}}
+</style>
+<section class="sx"><div class="wrap">
+ <div>
+  <p class="sx-kick">NEW! VR COMICS</p>
+  <h1><span>Comics you can</span><span class="in">step inside</span></h1>
+  <p class="sx-sub">Free 3D comics for your VR headset, phone or computer. Nothing to download.</p>
+  <div class="cta"><a class="btn red" href="/vr-comics/play/">Step inside now</a><a class="btn go" href="/animated-comics/">Read the comics</a></div>
+ </div>
+ <a class="sx-stage" id="sxStage" href="/vr-comics/play/" aria-label="Step inside a 3D comic: Z-Man flies out of an open comic book while Fluffles the guinea pig peeks over the edge">
+  <span class="sx-book"></span>
+  <img class="sx-z" src="/images/hero/zman.webp" alt="" width="560" height="718" fetchpriority="high">
+  <img class="sx-f" src="/images/hero/fluffles.webp" alt="" width="640" height="497" fetchpriority="high">
+  <span class="sx-w b" aria-hidden="true">ZOOM!</span><span class="sx-w a" aria-hidden="true">WHEEK!</span>
+  <span class="sx-tap">Tap to step inside ▶</span>
+ </a>
+</div></section>
+<script>(function(){var s=document.getElementById('sxStage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width)).toFixed(3));s.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height)).toFixed(3))},{passive:true})})();</script>
 <section class="hero"><div class="wrap">
  <div>
-  <h1 class="h-hero"><span>Comics</span> <span>Come</span> <span>Alive!</span></h1>
-  <p class="lede">Comics that move, talk, and play back. Step inside one.</p>
+  <h2 class="h-hero"><span>Comics</span> <span>Come</span> <span>Alive!</span></h2>
+  <p class="lede">Comics that move, talk, and play back. Meet Captain Kapow and tap anything.</p>
   <p class="copy" style="margin-top:10px">Original animated strips, old-school newspaper funnies, 3D comic worlds you can walk into, and learning games for little kids. Free, family friendly, and full of surprises.</p>
-  <div class="cta"><a class="btn go" href="/animated-comics/">Read the comics</a><a class="btn red" href="/vr-comics/">Enter a 3D world</a><a class="btn blue" href="/kids-learning-games/">Kids World</a></div>
+  <div class="cta"><a class="btn go" href="/animated-comics/">Read the comics</a><a class="btn red" href="/vr-comics/">3D adventures</a><a class="btn blue" href="/kids-learning-games/">Kids World</a></div>
  </div>
  <div class="stage" aria-label="Captain Kapow bursting out of a comic panel">
   <div class="frame"><div class="burst"></div><canvas id="wxc"></canvas></div>
