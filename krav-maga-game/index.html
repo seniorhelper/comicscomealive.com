@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/cca.css?v=2">
+<link rel="stylesheet" href="/css/cca.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://comicscomealive.com/krav-maga-game/#page", "url": "https://comicscomealive.com/krav-maga-game/", "name": "Krav Maga Game: Kapow's Dojo 3D Sparring Game | Comics Come Alive", "description": "Train and spar in Kapow's Dojo, a free 3D Krav Maga and karate point sparring game. Pad drills, vs. bot and 2-player modes. Sponsored by Do-Krav Combatives in Westminster, CO.", "isPartOf": {"@id": "https://comicscomealive.com/#site"}, "inLanguage": "en-US", "publisher": {"@id": "https://comicscomealive.com/#org"}}, {"@type": "Organization", "@id": "https://comicscomealive.com/#org", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "logo": "https://comicscomealive.com/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Eye To Ad Media", "url": "https://eyetoad.com"}}, {"@type": "WebSite", "@id": "https://comicscomealive.com/#site", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "publisher": {"@id": "https://comicscomealive.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://comicscomealive.com/"}, {"@type": "ListItem", "position": 2, "name": "Kapow's Dojo", "item": "https://comicscomealive.com/krav-maga-game/"}]}, {"@type": "VideoGame", "name": "Kapow's Dojo", "url": "https://comicscomealive.com/krav-maga-game/", "description": "A 3D Krav Maga point sparring game with pad training, a bot opponent and 2-player mode.", "genre": "Fighting", "gamePlatform": ["Web browser", "WebXR"], "applicationCategory": "Game", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://comicscomealive.com/#org"}, "sponsor": {"@type": "SportsActivityLocation", "name": "Do-Krav Combatives", "url": "https://mmatrainingdenver.com", "telephone": "+1-720-583-4977", "address": {"@type": "PostalAddress", "streetAddress": "9165 Lowell Blvd", "addressLocality": "Westminster", "addressRegion": "CO", "postalCode": "80031", "addressCountry": "US"}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Kapow's Dojo a real Krav Maga game?", "acceptedAnswer": {"@type": "Answer", "text": "It is a family-friendly point sparring game inspired by Krav Maga and karate training. You can practice jabs, crosses, front kicks, round kicks, blocks and dodges against a bot or a friend."}}, {"@type": "Question", "name": "Can two people play on one device?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose 2 players. On a keyboard, Player 1 uses the letter keys and Player 2 uses the arrow keys and J, K, I, O. On a phone or tablet, each player gets their own side of the screen."}}, {"@type": "Question", "name": "Where can I take real Krav Maga classes near Denver?", "acceptedAnswer": {"@type": "Answer", "text": "The dojo in this game is sponsored by Do-Krav Combatives, a KAPAP Krav Maga school at 9165 Lowell Blvd in Westminster, Colorado. Call 720-583-4977 or visit mmatrainingdenver.com."}}]}]}</script>
 
 <!-- GA4 -->
@@ -40,8 +40,8 @@
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Kapow&#x27;s Dojo</span></nav>
 <main id="main">
 <style>
-.dj-top{padding:20px 0 10px}
-.dj-spon{display:inline-flex;align-items:center;gap:10px;background:#fff;border:3px solid #000;padding:4px 12px;font-size:15px;margin-top:8px}
+.dj-top{padding-top:20px;padding-bottom:10px}
+.dj-spon{display:inline-block;background:#fff;border:3px solid #000;padding:4px 12px;font-size:15px;margin-top:8px}
 .dj-spon b{background:#000;color:#fff;padding:1px 8px;border-radius:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .dj-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .dj-modes button{font-family:var(--D);font-size:20px;letter-spacing:.04em;border:4px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:6px 12px;cursor:pointer;min-height:48px}
@@ -63,6 +63,9 @@ kbd{display:inline-block;border:2px solid #000;border-bottom-width:4px;border-ra
 .spbox{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
 @media(max-width:800px){.spbox{grid-template-columns:1fr}}
 .spbox img{border:4px solid #000;box-shadow:6px 6px 0 #000;display:block;width:100%;height:auto}
+@media(max-width:700px){.btn,.faq summary{min-height:44px}.faq summary{padding:6px 0}}
+.panelbox .tag{display:table}
+@media(max-width:700px){.k3d-btn{height:44px;min-width:44px}}
 </style>
 <div class="wrap dj-top">
  <h1 class="h1">Krav Maga Game: Kapow's Dojo</h1>
@@ -120,7 +123,7 @@ kbd{display:inline-block;border:2px solid #000;border-bottom-width:4px;border-ra
 </footer>
 <div class="sig"><a rel="nofollow" href="https://eyetoad.com"><svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28 C16 28 1 18.5 1 9 A7.5 7.5 0 0 1 16 5 A7.5 7.5 0 0 1 31 9 C31 18.5 16 28 16 28Z" fill="#E8242A"/></svg><span>Need a website?</span></a></div>
 <script>window.CCA=window.CCA||{};CCA.NAV=[["/", "Home"], ["/fluffles/", "Fluffles"], ["/animated-comics/", "Animated Comics"], ["/newspaper-comics/", "Daily Funnies"], ["/sunday-comics/", "Sunday Comics"], ["/kids-learning-games/", "Kids World"], ["/princess-games/", "Princess Castle"], ["/vr-comics/", "VR Comics"], ["/krav-maga-game/", "Kapow's Dojo"], ["/bedtime-stories/", "Bedtime Stories"], ["/make-your-own-comic/", "Make a Comic"], ["/advertise/", "Advertise"]];</script>
-<script src="/js/cca.js?v=2"></script>
+<script src="/js/cca.js?v=3"></script>
 
 <script src="/js/k3d.js?v=1"></script>
 <script>

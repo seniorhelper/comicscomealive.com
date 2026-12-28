@@ -8,7 +8,7 @@ export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a
 export const ease = { out: (k) => 1 - (1 - k) ** 3, io: (k) => k * k * (3 - 2 * k), back: (k) => { const c = 1.70158; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }, lin: (k) => k, bounce: (k) => { const n = 7.5625, d = 2.75; if (k < 1 / d) return n * k * k; if (k < 2 / d) return n * (k -= 1.5 / d) * k + 0.75; if (k < 2.5 / d) return n * (k -= 2.25 / d) * k + 0.9375; return n * (k -= 2.625 / d) * k + 0.984375; } };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _a = V(), _b = V(), _c = V(), _d = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4();
-const FONT_T = '"Bangers", "Impact", "Arial Black", sans-serif', FONT_B = '"Comic Neue", "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif';
+const FONT_T = '"Bowlby One", "Arial Black", "Impact", sans-serif', FONT_B = '"Patrick Hand", "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif';
 
 // ---------------------------------------------------------------- sound: small synth, no files
 class Sound {
@@ -51,8 +51,8 @@ export class ComicVR {
     this.rig = new THREE.Group(); this.scene.add(this.rig);
     this.camera = new THREE.PerspectiveCamera(68, 1, 0.05, 400); this.camera.position.set(0, EYE, 0); this.rig.add(this.camera);
     this.hemi = new THREE.HemisphereLight(0xffffff, 0xb9a487, 1.5); this.sun = new THREE.DirectionalLight(0xffffff, 2.2); this.sun.position.set(3, 6, 4); this.scene.add(this.hemi, this.sun);
-    this.snd = new Sound(); this.t = 0; this.yaw = 0; this.pitch = 0; this.inXR = false; this.hits = []; this.updaters = []; this.tweens = []; this.boards = []; this.root = null; this.busy = false; this.hover = null; this.dwell = 0; this.lastSelect = -99; this.onExit = null; this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this._grad = this._gradient(); this._ink = new Map(); this._mk();
+    this.ptr = { o: V(0, EYE, 0), d: V(0, 0, -1), down: false, src: 'gaze' }; this.lockLook = false; this._pdown = false; this.snd = new Sound(); this.t = 0; this.yaw = 0; this.pitch = 0; this.inXR = false; this.hits = []; this.updaters = []; this.tweens = []; this.boards = []; this.root = null; this.busy = false; this.hover = null; this.dwell = 0; this.lastSelect = -99; this.onExit = null; this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.lifeU = { uRev: { value: 999 }, uRim: { value: 0.16 } }; this._grad = this._gradient(); this._ink = new Map(); this._mk();
     this._input(canvas);
     const size = () => { if (r.xr.isPresenting) return; const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; r.setSize(w, h, false); this.camera.aspect = w / h; this.camera.fov = w < h ? 86 : 68; this.camera.updateProjectionMatrix(); };
     this.resize = size; addEventListener('resize', size); size();
@@ -64,15 +64,15 @@ export class ComicVR {
   _gradient() { const d = new Uint8Array([70, 70, 70, 255, 150, 150, 150, 255, 255, 255, 255, 255]), t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }
   _mk() {
     // halftone sky: two tone gradient with printed dots that grow toward the horizon, plus optional rays
-    this.skyU = { uTop: { value: new THREE.Color(0x58c7ff) }, uBot: { value: new THREE.Color(0xfff3c4) }, uDot: { value: new THREE.Color(0xffffff) }, uRay: { value: 0 }, uRayDir: { value: V(0, 0.2, -1).normalize() }, uDotAmt: { value: 1 } };
+    this.skyU = { uLife: { value: 1 }, uTop: { value: new THREE.Color(0x58c7ff) }, uBot: { value: new THREE.Color(0xfff3c4) }, uDot: { value: new THREE.Color(0xffffff) }, uRay: { value: 0 }, uRayDir: { value: V(0, 0.2, -1).normalize() }, uDotAmt: { value: 1 } };
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.skyU,
       vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `varying vec3 vD; uniform vec3 uTop, uBot, uDot, uRayDir; uniform float uRay, uDotAmt;
+      fragmentShader: `varying vec3 vD; uniform vec3 uTop, uBot, uDot, uRayDir; uniform float uRay, uDotAmt, uLife;
         void main(){ vec3 d = normalize(vD); float h = clamp(d.y * 0.5 + 0.5, 0.0, 1.0); vec3 c = mix(uBot, uTop, smoothstep(0.42, 0.95, h));
           vec2 g = vec2(atan(d.x, d.z) * 28.0, asin(clamp(d.y, -1.0, 1.0)) * 44.0); g.x += step(1.0, mod(floor(g.y), 2.0)) * 0.5; vec2 f = fract(g) - 0.5; f.x *= max(cos(asin(clamp(d.y, -1.0, 1.0))), 0.25);
           float rad = 0.44 * (1.0 - smoothstep(0.38, 0.86, h)) * uDotAmt; float dotm = 1.0 - smoothstep(rad - 0.05, rad + 0.05, length(f)); c = mix(c, uDot, dotm * 0.55 * step(0.02, rad));
           if (uRay > 0.0) { vec3 r = normalize(uRayDir); vec3 p = normalize(d - r * dot(d, r)); vec3 ux = normalize(cross(r, vec3(0.0, 1.0, 0.0))); vec3 uy = cross(r, ux); float a = atan(dot(p, uy), dot(p, ux)); float ray = step(0.5, fract(a * 12.0 / 6.2831853)); float near = smoothstep(-0.3, 0.9, dot(d, r)); c = mix(c, mix(c, uDot, 0.38), ray * near * uRay); }
-          gl_FragColor = vec4(c, 1.0); }` }));
+          float sl = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(0.965, 0.94, 0.865) * (0.3 + 0.75 * sl), c, uLife); gl_FragColor = vec4(c, 1.0); }` }));
     this.sky.frustumCulled = false; this.sky.renderOrder = -100; this.scene.add(this.sky);
     // page-turn fade: a shell around the eyes that fills with halftone dots
     this.fadeU = { uK: { value: 0 }, uCol: { value: new THREE.Color(0xfffdf2) } };
@@ -91,11 +91,21 @@ export class ComicVR {
     // hands or controllers: a white comic glove dot and a short pointing line
     this.ctrl = [0, 1].map((i) => { const c = this.renderer.xr.getController(i); c.userData.on = false; const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); const ink = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 8), new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide })); const line = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 1, 6).rotateX(Math.PI / 2).translate(0, 0, -0.5), new THREE.MeshBasicMaterial({ color: 0xffd91a, transparent: true, opacity: 0.8 })); line.scale.z = 1.2; c.add(dot, ink, line); c.visible = false;
       c.addEventListener('connected', () => { c.visible = true; c.userData.on = true; }); c.addEventListener('disconnected', () => { c.visible = false; c.userData.on = false; });
-      c.addEventListener('selectstart', () => { this.snd.wake(); this.lastSelect = this.t; c.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(c.getWorldQuaternion(_q)); const h = this._pick(_a, _b); if (h) this._fire(h); });
+      c.addEventListener('selectend', () => { c.userData.sel = false; }); c.addEventListener('selectstart', () => { c.userData.sel = true; this.snd.wake(); this.lastSelect = this.t; c.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(c.getWorldQuaternion(_q)); const h = this._pick(_a, _b); if (h) this._fire(h); });
       this.rig.add(c); return c; });
   }
+  /** true on an upright phone screen, where things far to the side are off screen */
+  get narrow() { return !this.inXR && this.camera.aspect < 0.85; }
   // ---------- comic look
-  toon(color, o = {}) { return new THREE.MeshToonMaterial({ color, gradientMap: this._grad, ...o }); }
+  /** toon material. Every toon surface starts as grey ink on paper and floods with color in a wave that rolls out from the reader. */
+  toon(color, o = {}) { const m = new THREE.MeshToonMaterial({ color, gradientMap: this._grad, ...o }), U = this.lifeU;
+    m.onBeforeCompile = (s) => { s.uniforms.uRev = U.uRev; s.uniforms.uRim = U.uRim;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCW;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 cw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n cw = instanceMatrix * cw;\n#endif\n vCW = (modelMatrix * cw).xyz; }');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vCW; uniform float uRev; uniform float uRim;').replace('#include <dithering_fragment>', `#include <dithering_fragment>
+        { float rim = pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 3.0); gl_FragColor.rgb += rim * uRim * vec3(1.0, 0.97, 0.88);
+          float d = length(vCW - vec3(0.0, 1.2, 0.0)); float k = smoothstep(uRev, uRev - 1.6, d); float l = dot(gl_FragColor.rgb, vec3(0.3, 0.59, 0.11)); vec3 inked = vec3(0.965, 0.94, 0.865) * (0.22 + 0.86 * l);
+          float edge = smoothstep(uRev - 2.2, uRev - 1.2, d) * (1.0 - smoothstep(uRev - 0.5, uRev, d)); gl_FragColor.rgb = mix(inked, gl_FragColor.rgb, k) + edge * vec3(1.0, 0.85, 0.2) * 0.55 * step(uRev, 90.0); }`); };
+    m.customProgramCacheKey = () => 'life1'; return m; }
   flat(color, o = {}) { return new THREE.MeshBasicMaterial({ color, ...o }); }
   inkMat(w) { let m = this._ink.get(w); if (!m) { m = new THREE.MeshBasicMaterial({ color: 0x14121a, side: THREE.BackSide }); m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${w.toFixed(4)};`); }; m.customProgramCacheKey = () => 'ink' + w; m.userData.keep = true; this._ink.set(w, m); } return m; }
   /** a toon mesh with a printed ink outline. o: { p, r, s, ink (width in metres, 0 = none), parent, mat } */
@@ -111,7 +121,7 @@ export class ComicVR {
   /** a speech bubble, caption box, shout or button. kind: say | cap | shout | think | btn | title */
   bubble(text, o = {}) {
     const kind = o.kind || 'say', W = o.w || (kind === 'cap' ? 1.1 : 0.9), px = 640, pad = kind === 'shout' ? 96 : 42, fs = o.fs || (kind === 'shout' || kind === 'title' ? 84 : kind === 'btn' ? 54 : kind === 'cap' ? 44 : 50);
-    const font = (kind === 'shout' || kind === 'btn' || kind === 'title' ? `${fs}px ${FONT_T}` : `bold ${fs}px ${FONT_B}`), mc = document.createElement('canvas').getContext('2d'); mc.font = font; const lines = wrapLines(mc, kind === 'cap' || kind === 'btn' ? String(text).toUpperCase() : text, px - pad * 2), lh = fs * 1.16, tail = kind === 'say' || kind === 'think' ? 64 : 0, ph = Math.ceil(lines.length * lh + pad * 2 + tail);
+    const font = (kind === 'shout' || kind === 'btn' || kind === 'title' ? `${Math.round(fs * 0.9)}px ${FONT_T}` : `${Math.round(fs * 1.12)}px ${FONT_B}`), mc = document.createElement('canvas').getContext('2d'); mc.font = font; const lines = wrapLines(mc, kind === 'cap' || kind === 'btn' ? String(text).toUpperCase() : text, px - pad * 2), lh = fs * 1.16, tail = kind === 'say' || kind === 'think' ? 64 : 0, ph = Math.ceil(lines.length * lh + pad * 2 + tail);
     const mesh = this.art(px, ph, W, (g) => {
       g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#14121a'; const bh = ph - tail;
       if (kind === 'cap') { g.fillStyle = '#14121a'; g.fillRect(14, 14, px - 16, bh - 16); g.fillStyle = o.color || '#ffd91a'; g.fillRect(5, 5, px - 20, bh - 20); g.strokeRect(5, 5, px - 20, bh - 20); }
@@ -139,10 +149,10 @@ export class ComicVR {
   _input(cv) {
     let down = null, moved = 0; const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); this.mouse = null;
     const at = (e) => { const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, this.camera); return ray.ray; };
-    cv.addEventListener('pointerdown', (e) => { this.snd.wake(); down = { x: e.clientX, y: e.clientY }; moved = 0; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => { if (this.inXR) return; if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy); down.x = e.clientX; down.y = e.clientY; const k = 0.0042 * (this.camera.fov / 68); this.yaw = clamp(this.yaw + dx * k, -1.9, 1.9); this.pitch = clamp(this.pitch + dy * k, -0.9, 0.9); } const r = at(e); this.mouse = { o: r.origin.clone(), d: r.direction.clone(), touch: e.pointerType === 'touch' }; });
-    const up = (e) => { if (!down) return; down = null; if (this.inXR || moved > 9) return; const r = at(e), h = this._pick(r.origin, r.direction); if (h) this._fire(h); if (e.pointerType === 'touch') this.mouse = null; };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { down = null; }); cv.addEventListener('pointerleave', () => { if (!down) this.mouse = null; });
+    cv.addEventListener('pointerdown', (e) => { this.snd.wake(); down = { x: e.clientX, y: e.clientY }; moved = 0; this._pdown = true; if (!this.inXR) { const r0 = at(e); this.mouse = { o: r0.origin.clone(), d: r0.direction.clone(), touch: e.pointerType === 'touch' }; } cv.setPointerCapture && cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => { if (this.inXR) return; if (down) { const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy); down.x = e.clientX; down.y = e.clientY; const k = this.lockLook ? 0 : 0.0042 * (this.camera.fov / 68); this.yaw = clamp(this.yaw + dx * k, -1.9, 1.9); this.pitch = clamp(this.pitch + dy * k, -0.9, 0.9); } const r = at(e); this.mouse = { o: r.origin.clone(), d: r.direction.clone(), touch: e.pointerType === 'touch' }; });
+    const up = (e) => { this._pdown = false; if (!down) return; down = null; if (this.inXR || (moved > 9 && !this.lockLook)) return; const r = at(e), h = this._pick(r.origin, r.direction); if (h) this._fire(h); if (e.pointerType === 'touch') this.mouse = null; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { down = null; this._pdown = false; }); cv.addEventListener('pointerleave', () => { if (!down) this.mouse = null; });
   }
   // ---------- time
   tween(dur, fn, ez = ease.io, delay = 0) { let done; const p = new Promise((r) => { done = r; }); this.tweens.push({ t: -delay, dur: Math.max(0.001, dur), fn, ez, done, root: this.root }); return p; }
@@ -156,9 +166,12 @@ export class ComicVR {
     if (this.busy) return; this.busy = true; this.snd.page(); await this.fadeTo(1, 0.4, o.color ?? 0xfffdf2);
     this.clear(); this.root = new THREE.Group(); this.scene.add(this.root); this.setSky({});
     try { await build(this); } catch (e) { console.error('[comic] panel failed', e); if (o.fallback && !o._fb) { this.busy = false; return this.go(o.fallback, { _fb: true }); } }
-    if (this.inXR && this.onEnter) this.onEnter(); this.recenter(); this.busy = false; await this.fadeTo(0, 0.5);
+    if (this.inXR && this.onEnter) this.onEnter(); this.recenter(); this.busy = false; this._motes(); if (this.reduce || o.noInk) { this.lifeU.uRev.value = 999; this.skyU.uLife.value = 1; } else { this.lifeU.uRev.value = 0; this.skyU.uLife.value = 0; const r = this.root; this.tweens.push({ t: -0.55, dur: 2.6, fn: (k) => { this.lifeU.uRev.value = k >= 1 ? 999 : 0.4 + k * k * 75; this.skyU.uLife.value = Math.min(1, k * 1.6); }, ez: ease.lin, done: () => {}, root: r }); setTimeout(() => this.snd.tone(260, 880, 0.9, 'sine', 0.05), 650); }
+    await this.fadeTo(0, 0.5);
   }
-  clear() { this.hits.length = 0; this.updaters.length = 0; this.boards.length = 0; for (const t of this.tweens) if (t.root === this.root && t.fn !== undefined && !t.keep) t.dead = true; this.tweens = this.tweens.filter((t) => !t.dead); this.ring.visible = false; this.hover = null; if (this.root) { const r = this.root; this.scene.remove(r); r.traverse((n) => { if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose(); const ms = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : []; for (const m of ms) if (!m.userData.keep) { for (const k of ['map', 'alphaMap']) if (m[k] && !m[k].userData.keep) m[k].dispose(); m.dispose(); } }); this.root = null; } }
+  /** slow drifting paper flecks: depth cues that make a set feel like a place */
+  _motes() { if (this.noMotes || !this.root) { this.noMotes = false; return; } const n = 70, g = new THREE.PlaneGeometry(0.035, 0.035), im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, fog: false }), n), P = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = V(1, 1, 1), p = V(); for (let i = 0; i < n; i++) { const a = Math.random() * TAU, r = 1.6 + Math.random() * 7; P.push([Math.sin(a) * r, 0.3 + Math.random() * 4.2, Math.cos(a) * r, Math.random() * TAU, 0.4 + Math.random()]); } im.frustumCulled = false; im.renderOrder = 5; this.root.add(im); this.onUpdate((dt, t) => { for (let i = 0; i < n; i++) { const a = P[i]; p.set(a[0] + 0.25 * Math.sin(t * 0.3 * a[4] + a[3]), a[1] + 0.2 * Math.sin(t * 0.23 * a[4] + a[3] * 2), a[2] + 0.25 * Math.cos(t * 0.27 * a[4] + a[3])); e.set(t * 0.4 * a[4] + a[3], t * 0.3 + a[3], 0); m.compose(p, q.setFromEuler(e), s); im.setMatrixAt(i, m); } im.instanceMatrix.needsUpdate = true; }); }
+  clear() { this.lockLook = false; this.hits.length = 0; this.updaters.length = 0; this.boards.length = 0; this.lifeU.uRev.value = 999; this.skyU.uLife.value = 1; for (const t of this.tweens) if (t.root === this.root && t.fn !== undefined && !t.keep) t.dead = true; this.tweens = this.tweens.filter((t) => !t.dead); this.ring.visible = false; this.hover = null; if (this.root) { const r = this.root; this.scene.remove(r); r.traverse((n) => { if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose(); const ms = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : []; for (const m of ms) if (!m.userData.keep) { for (const k of ['map', 'alphaMap']) if (m[k] && !m[k].userData.keep) m[k].dispose(); m.dispose(); } }); this.root = null; } }
   /** put the reader back at the centre of the panel, facing it, whatever chair or recliner they are in */
   recenter() {
     if (!this.inXR) { this.yaw = 0; this.pitch = 0; return; }
@@ -174,6 +187,8 @@ export class ComicVR {
     // eyes
     const cam = this.camera; if (!this.inXR) { this.rig.updateMatrixWorld(true); } const ce = cam.matrixWorld.elements; this.eye = this.eye || V(); this.look = this.look || V(); this.eye.set(ce[12], ce[13], ce[14]); this.look.set(-ce[8], -ce[9], -ce[10]).normalize();
     for (const b of this.boards) { if (!b.parent) continue; b.getWorldPosition(_a); b.rotation.set(0, Math.atan2(this.eye.x - _a.x, this.eye.z - _a.z), b.userData.tilt || 0); }
+    // the live pointer for comics that draw or aim: a hand or controller ray, the mouse or finger, or else the eyes
+    { const P = this.ptr; let got = false; if (this.inXR) { let best = null; for (const c of this.ctrl) if (c.userData.on && (!best || (c.userData.sel && !best.userData.sel))) best = c; if (best) { best.getWorldPosition(P.o); P.d.set(0, 0, -1).applyQuaternion(best.getWorldQuaternion(_q)); P.down = !!best.userData.sel; P.src = 'hand'; got = true; } } else if (this.mouse) { P.o.copy(this.mouse.o); P.d.copy(this.mouse.d); P.down = this._pdown; P.src = 'mouse'; got = true; } if (!got) { P.o.copy(this.eye); P.d.copy(this.look); P.down = false; P.src = 'gaze'; } }
     // what is being looked at or pointed at
     let h = null, org = null, dir = null, dwell = false;
     if (!this.busy) { if (this.inXR) { for (const c of this.ctrl) if (c.userData.on && !h) { c.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(c.getWorldQuaternion(_q)); h = this._pick(_a, _b); } if (!h) { h = this._pick(this.eye, this.look); dwell = !!h; } } else if (this.mouse && !this.mouse.touch) h = this._pick(this.mouse.o, this.mouse.d); }
@@ -196,6 +211,6 @@ export function floor(E, color, o = {}) { const R = o.r || 14, c = document.crea
 /** soft printed shadow under something */
 export function shadow(E, x, z, r, y = 0.012) { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x14121a, transparent: true, opacity: 0.22, depthWrite: false })); m.position.set(x, y, z); E.root.add(m); return m; }
 /** "Turn the page" button, shown when the panel's job is done */
-export function nextButton(E, next, o = {}) { E.snd.ding(); return E.button(o.text || 'Turn the page ▶', o.p || [0.95, 0.62, -1.55], next, { w: 0.6, color: '#1fb655', ...o }); }
+export function nextButton(E, next, o = {}) { E.snd.ding(); return E.button(o.text || 'Turn the page ▶', o.p || (E.narrow ? [0.42, 0.5, -1.75] : [0.95, 0.62, -1.55]), next, { w: 0.6, color: '#1fb655', ...o }); }
 /** small "back to the book" button, always low on the left */
-export function homeButton(E, home) { return E.button('◀ The book', [-1.3, 0.6, -1.5], home, { w: 0.42, color: '#2a6bff', quiet: true }); }
+export function homeButton(E, home) { return E.button('◀ The book', E.narrow ? [-0.48, 0.5, -1.8] : [-1.3, 0.6, -1.5], home, { w: 0.42, color: '#2a6bff', quiet: true }); }

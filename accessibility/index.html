@@ -2,41 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accessibility | Comics Come Alive</title>
 <meta name="description" content="How Comics Come Alive works toward a website everyone can use, and how to tell us when something gets in your way.">
-<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://comicscomealive.com/accessibility/">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFD91A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/cca.css?v=3">
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C7YX2TKDDG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C7YX2TKDDG');</script>
+<script>(function(){function s(n,p){try{gtag('event',n,p)}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)s('phone_click',{phone_number:a.getAttribute('href').slice(4),link_text:(a.textContent||'').trim().slice(0,60)})},true);document.addEventListener('submit',function(e){var f=e.target;if(!f||f.getAttribute('role')==='search'||/search/i.test(f.id+' '+f.className+' '+(f.action||'')))return;var id=f.id||f.getAttribute('name')||f.className||'form';if(/estimat|calc/i.test(id+' '+(f.action||'')))s('estimator_use',{form_id:id});s('generate_lead',{form_id:id})},true);window.etAB=function(n,v){var k='etab_'+n,x;try{x=localStorage.getItem(k)}catch(e){}if(!x||v.indexOf(x)<0){x=v[Math.floor(Math.random()*v.length)];try{localStorage.setItem(k,x)}catch(e){}}s('ab_view',{experiment:n,variant:x});try{gtag('set','user_properties',{['ab_'+n]:x})}catch(e){}document.documentElement.setAttribute('data-ab-'+n,x);return x}})();</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="/icons/app-192.png" type="image/png">
-<style>
-body{margin:0;background:#fff;color:#1f2937;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header,main,footer{max-width:720px;margin:0 auto;padding:20px}
-header a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#111827;font-weight:700;font-size:19px;text-decoration:none}
-header img{border-radius:9px}
-h1{font-size:clamp(28px,6vw,38px);line-height:1.2;margin:8px 0 18px;color:#111827}
-h2{font-size:21px;line-height:1.3;margin:28px 0 6px;color:#111827}
-p{margin:0 0 12px}
-main a,footer a{color:#1d4ed8;text-decoration:underline}
-footer{border-top:1px solid #e5e7eb;font-size:15px;color:#4b5563}
-footer a{display:inline-block;padding:10px 12px 10px 0}
-a:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
-</style>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/install.js" defer></script>
+<script src="/lead-send.js" defer></script>
 </head>
 <body>
-<header><a href="/"><img src="/icons/app-192.png" alt="" width="40" height="40">Comics Come Alive</a></header>
-<main>
-<h1>Accessibility</h1>
-<h2>Our goal</h2>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+ <a class="brand" href="/" aria-label="Comics Come Alive home"><svg viewBox="0 0 200 240" aria-hidden="true"><g stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M66 94 Q44 160 30 222 Q66 206 100 220 Q134 206 170 222 Q156 160 134 94Z" fill="#2448A8"/><path d="M70 94 Q100 84 130 94 L126 160 Q100 168 74 160Z" fill="#E8242A"/><path d="M84 116 Q84 106 100 106 Q116 106 116 116 Q116 126 104 126 L97 134 L98 126 Q84 126 84 116Z" fill="#fff"/><path d="M76 62 Q76 36 100 36 Q124 36 124 62 Q124 82 110 92 Q100 96 90 92 Q76 82 76 62Z" fill="#F5C9A0"/><path d="M74 58 Q70 30 100 28 Q130 28 126 58 Q120 44 108 44 Q114 36 100 38 Q92 30 88 42 Q80 44 74 58Z" fill="#1A1A2E"/><path d="M78 58 Q100 50 122 58 L121 70 Q108 66 100 70 Q92 66 79 70Z" fill="#2448A8"/><circle cx="91" cy="62" r="3" fill="#000" stroke="none"/><circle cx="111" cy="62" r="3" fill="#000" stroke="none"/><path d="M89 83 Q100 90 111 83" fill="none"/></g></svg><b>Comics<br>Come Alive!</b></a>
+ <nav class="topnav" aria-label="Main"><a href="/fluffles/" class="nav-new">Fluffles</a><a href="/animated-comics/">Animated Comics</a><a href="/newspaper-comics/">Daily Funnies</a><a href="/kids-learning-games/">Kids World</a><a href="/vr-comics/">VR Comics</a><a href="/krav-maga-game/">Kapow's Dojo</a></nav>
+ <button class="menubtn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+</div></header>
+<div class="menu" id="site-menu" aria-label="All pages"><button class="menu-close" type="button">Close ×</button><nav class="menu-grid"><a href="/"><b>Home</b><span>Start here: every comic, world and game</span></a><a href="/fluffles/"><b>Fluffles</b><span>New! The curious guinea pig comic</span></a><a href="/animated-comics/"><b>Animated Comics</b><span>Strips that move, talk and sneeze</span></a><a href="/newspaper-comics/"><b>Daily Funnies</b><span>Old-school newspaper comic strips</span></a><a href="/sunday-comics/"><b>Sunday Comics</b><span>The big color Sunday page</span></a><a href="/kids-learning-games/"><b>Kids World</b><span>3D learning games for ages 1 to 7</span></a><a href="/princess-games/"><b>Princess Castle</b><span>Princess Phoenix Sparkles' castle</span></a><a href="/vr-comics/"><b>VR Comics</b><span>Choose your own adventure in 3D</span></a><a href="/krav-maga-game/"><b>Kapow's Dojo</b><span>Krav Maga sparring game</span></a><a href="/bedtime-stories/"><b>Bedtime Stories</b><span>The Sparkles Family read-alongs</span></a><a href="/make-your-own-comic/"><b>Make a Comic</b><span>Build a strip or pitch an idea</span></a><a href="/advertise/"><b>Advertise</b><span>Custom comics for your brand</span></a></nav></div>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Accessibility</span></nav>
+<main id="main">
+<section><div class="wrap copy">
+<h1 class="h1">Accessibility</h1>
+<h2 class="h2">Our goal</h2>
 <p>We want everyone to be able to use Comics Come Alive, including people who use screen readers, keyboards, magnifiers or voice control. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA.</p>
-<h2>What we do</h2>
+<h2 class="h2">What we do</h2>
 <p>We check pages for readable contrast, text descriptions on images, labels on form fields, and layouts that work on a phone and when zoomed in. We keep fixing what we find.</p>
-<h2>What may not be perfect yet</h2>
+<h2 class="h2">What may not be perfect yet</h2>
 <p>Some older pages, maps, videos and content from other companies may not fully meet the guidelines. We cannot promise that every page is free of problems.</p>
-<h2>Tell us about a problem</h2>
+<h2 class="h2">Tell us about a problem</h2>
 <p>If something on this site is hard to use, call <a href="tel:18004818638">1-800-481-8638</a>. Tell us the page and what went wrong. We will help you get what you came for and work on the fix.</p>
 <p><small>Last updated December 24, 2026.</small></p>
+</div></section>
 </main>
-<footer><a href="/">Home</a><a href="/privacy/">Privacy</a><a href="tel:18004818638">Call 1-800-481-8638</a></footer>
+<footer class="foot"><div class="wrap">
+ <div><p style="font-family:var(--D);font-size:26px;letter-spacing:.03em;margin-bottom:4px">Comics Come Alive!</p><p>Original animated comics, newspaper funnies, 3D comic worlds and kids learning games. Family friendly, free to read, and built to make you smile.</p></div>
+ <nav aria-label="Footer"><a href="/">Home</a><a href="/fluffles/">The Adventures of Fluffles</a><a href="/animated-comics/">Animated Comics</a><a href="/newspaper-comics/">Daily Funnies</a><a href="/sunday-comics/">Sunday Comics</a><a href="/kids-learning-games/">Kids World</a><a href="/princess-games/">Princess Castle</a><a href="/vr-comics/">VR Comics</a><a href="/krav-maga-game/">Kapow's Dojo</a><a href="/bedtime-stories/">Bedtime Stories</a><a href="/make-your-own-comic/">Make a Comic</a><a href="/advertise/">Advertise</a></nav>
+ <p class="legal" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px"><a href="https://www.bbb.org/us/co/denver/profile/advertising-agencies/search-converts-llc-1296-90228702/#sealclick" target="_blank" rel="nofollow noopener"><img src="https://seal-alaskaoregonwesternwashington.bbb.org/seals/blue-seal-200-65-bbb-90228702.png" style="border:0" alt="Search Converts LLC BBB Business Review" width="200" height="65" loading="lazy"></a><span>&copy; 2026 Comics Come Alive. Powered by <a rel="nofollow" href="https://eyetoad.com">Eye To Ad Media</a>. Every character and story here is original. Camera photos used for face swap never leave your device.</span></p>
+</div><div class="site-util" style="padding:14px 16px;text-align:center;font-size:14px;line-height:1.6"><a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/privacy/">Privacy</a> &middot; <a style="color:inherit;text-decoration:underline;display:inline-block;padding:8px 6px" href="/accessibility/">Accessibility</a></div>
+</footer>
+<div class="sig"><a rel="nofollow" href="https://eyetoad.com"><svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28 C16 28 1 18.5 1 9 A7.5 7.5 0 0 1 16 5 A7.5 7.5 0 0 1 31 9 C31 18.5 16 28 16 28Z" fill="#E8242A"/></svg><span>Need a website?</span></a></div>
+<script>window.CCA=window.CCA||{};CCA.NAV=[["/", "Home"], ["/fluffles/", "Fluffles"], ["/animated-comics/", "Animated Comics"], ["/newspaper-comics/", "Daily Funnies"], ["/sunday-comics/", "Sunday Comics"], ["/kids-learning-games/", "Kids World"], ["/princess-games/", "Princess Castle"], ["/vr-comics/", "VR Comics"], ["/krav-maga-game/", "Kapow's Dojo"], ["/bedtime-stories/", "Bedtime Stories"], ["/make-your-own-comic/", "Make a Comic"], ["/advertise/", "Advertise"]];</script>
+<script src="/js/cca.js?v=3"></script>
+
+
 </body>
 </html>

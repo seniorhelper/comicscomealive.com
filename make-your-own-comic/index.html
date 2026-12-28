@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/cca.css?v=2">
+<link rel="stylesheet" href="/css/cca.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://comicscomealive.com/make-your-own-comic/#page", "url": "https://comicscomealive.com/make-your-own-comic/", "name": "Make Your Own Comic Strip Online Free | Comics Come Alive", "description": "Make a comic strip online for free. Pick backgrounds, drag in characters, add speech bubbles and sound effects, then download your comic. Grown-ups can pitch us a comic idea too.", "isPartOf": {"@id": "https://comicscomealive.com/#site"}, "inLanguage": "en-US", "publisher": {"@id": "https://comicscomealive.com/#org"}}, {"@type": "Organization", "@id": "https://comicscomealive.com/#org", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "logo": "https://comicscomealive.com/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Eye To Ad Media", "url": "https://eyetoad.com"}}, {"@type": "WebSite", "@id": "https://comicscomealive.com/#site", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "publisher": {"@id": "https://comicscomealive.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://comicscomealive.com/"}, {"@type": "ListItem", "position": 2, "name": "Make a Comic", "item": "https://comicscomealive.com/make-your-own-comic/"}]}, {"@type": "WebApplication", "name": "Comic Strip Maker", "url": "https://comicscomealive.com/make-your-own-comic/", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this comic maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can make and download as many comic strips as you like for free, with no account."}}, {"@type": "Question", "name": "Can I print my comic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Download my comic to save a picture file, then print it or share it like any other image."}}, {"@type": "Question", "name": "Do you pay for comic ideas?", "acceptedAnswer": {"@type": "Answer", "text": "No. The idea form is for grown-ups who want to share ideas for free. Businesses that want a custom comic can hire us through the Advertise page."}}]}]}</script>
 
 <!-- GA4 -->
@@ -40,7 +40,7 @@
 <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Make a Comic</span></nav>
 <main id="main">
 <style>
-.mk-top{padding:20px 0 6px}
+.mk-top{padding-top:20px;padding-bottom:6px}
 .mk-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 @media(max-width:760px){.mk-strip{grid-template-columns:1fr}}
 .mk-strip svg{width:100%;height:auto;display:block;background:#fff;border:4px solid #000;cursor:pointer;touch-action:none;user-select:none}
@@ -59,6 +59,9 @@
 .tools input[type=text]{font:inherit;font-weight:400;border:3px solid #000;padding:6px 8px;flex:1;min-width:180px}
 .mk-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:820px){.mk-two{grid-template-columns:1fr}}
+@media(max-width:700px){.btn,.faq summary{min-height:44px}.faq summary{padding:6px 0}}
+.panelbox .tag{display:table}
+@media(max-width:700px){.tools button,.tools input[type=text]{min-height:44px}.tools .bg{height:44px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="c-kapow" viewBox="0 0 200 240"><g><g stroke="#000" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
  <path d="M66 94 Q44 160 30 222 Q66 206 100 220 Q134 206 170 222 Q156 160 134 94Z" fill="#2448A8"/>
@@ -364,7 +367,7 @@
 </footer>
 <div class="sig"><a rel="nofollow" href="https://eyetoad.com"><svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28 C16 28 1 18.5 1 9 A7.5 7.5 0 0 1 16 5 A7.5 7.5 0 0 1 31 9 C31 18.5 16 28 16 28Z" fill="#E8242A"/></svg><span>Need a website?</span></a></div>
 <script>window.CCA=window.CCA||{};CCA.NAV=[["/", "Home"], ["/fluffles/", "Fluffles"], ["/animated-comics/", "Animated Comics"], ["/newspaper-comics/", "Daily Funnies"], ["/sunday-comics/", "Sunday Comics"], ["/kids-learning-games/", "Kids World"], ["/princess-games/", "Princess Castle"], ["/vr-comics/", "VR Comics"], ["/krav-maga-game/", "Kapow's Dojo"], ["/bedtime-stories/", "Bedtime Stories"], ["/make-your-own-comic/", "Make a Comic"], ["/advertise/", "Advertise"]];</script>
-<script src="/js/cca.js?v=2"></script>
+<script src="/js/cca.js?v=3"></script>
 
 <script>
 window.CCA_PAGE={tips:["Tap a panel first, then pick a background and characters for it.","Type words in the box, then tap Speech bubble. Drag it next to a character!","Stuck? Press Show me an example. Then change everything."]};

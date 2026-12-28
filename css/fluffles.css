@@ -1,5 +1,5 @@
 /* The Adventures of Fluffles: series styles */
-:root{--lime:#9BDB2E;--lime2:#DFF7C8;--pink:#F7A8BA;--fur:#1E1B24;--plum:#2A2238;--news:#F3EEDC;--R:"Fredoka","Nunito","Arial Rounded MT Bold",sans-serif;--H:"Patrick Hand SC","Comic Neue","Comic Sans MS",cursive}
+:root{--lime:#9BDB2E;--lime2:#DFF7C8;--pink:#F7A8BA;--fur:#1E1B24;--plum:#2A2238;--news:#F3EEDC;--R:"Fredoka","Nunito","Arial Rounded MT Bold",sans-serif;--FH:"Patrick Hand SC","Comic Neue","Comic Sans MS",cursive}
 .crumbs span{font-weight:700}
 .fl-badge{display:inline-block;font-family:var(--D);font-weight:400;font-size:17px;letter-spacing:.06em;background:#e71d23;color:#fff;border:3px solid #000;padding:2px 10px 1px;box-shadow:3px 3px 0 #000;transform:rotate(-3deg)}
 
@@ -7,15 +7,15 @@
 .fl-hero{padding:22px 0 8px;overflow-x:clip}
 .fl-hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 @media(max-width:900px){.fl-hero .wrap{grid-template-columns:1fr}}
-.fl-hero h1{font-family:var(--D);font-weight:400;font-size:clamp(46px,7.4vw,96px);line-height:.88;margin:12px 0 0;letter-spacing:.02em}
-.fl-hero h1 small{display:block;font-size:.42em;letter-spacing:.06em;color:var(--blue)}
-.fl-hero h1 b{font-weight:400;display:inline-block;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--lime),9px 9px 0 #000}
+.fl-hero h1{font-family:var(--D);font-weight:400;font-size:clamp(58px,8.4vw,108px);line-height:1;margin:12px 0 0;letter-spacing:.02em}
+.fl-hero h1 small{display:block;font-size:.36em;line-height:1.3;letter-spacing:.06em;color:var(--blue)}
+.fl-hero h1 b{font-weight:400;display:inline-block;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--lime)}
 .fl-hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .btn.lime{background:var(--lime)}
 .scrap{position:relative;max-width:540px;width:100%;justify-self:center;aspect-ratio:1/1;background:#FFF3D6;border:4px solid #000;box-shadow:9px 9px 0 #000;background-image:linear-gradient(transparent 31px,rgba(36,72,168,.12) 32px);background-size:100% 32px}
 .scrap .pol{position:absolute;left:5%;top:6%;width:62%;background:#fff;padding:3% 3% 11%;border:2px solid #222;box-shadow:4px 6px 0 rgba(0,0,0,.25);transform:rotate(-4deg)}
 .scrap .pol img{display:block;width:100%;height:auto;aspect-ratio:1000/772;object-fit:cover}
-.scrap .pol figcaption{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-family:var(--H);font-size:clamp(17px,2.2vw,22px)}
+.scrap .pol figcaption{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-family:var(--FH);font-size:clamp(17px,2.2vw,22px)}
 .scrap .tape{position:absolute;width:90px;height:26px;background:rgba(255,233,140,.85);border:1px solid rgba(0,0,0,.15);z-index:2}
 .scrap .tape.a{left:28%;top:2.5%;transform:rotate(-8deg)}.scrap .tape.b{left:58%;top:7%;transform:rotate(38deg)}
 .scrap .toon{position:absolute;right:2%;bottom:2%;width:50%;border:0;background:none;padding:0;cursor:pointer;z-index:3}
@@ -23,7 +23,7 @@
 .scrap .hi{position:absolute;right:4%;top:50%;z-index:4;max-width:44%;font-size:clamp(14px,1.7vw,18px)}
 .scrap .hi::before{content:"";position:absolute;left:30%;top:100%;width:20px;height:22px;background:#000;clip-path:polygon(0 0,100% 0,30% 100%)}
 .scrap .hi::after{content:"";position:absolute;left:calc(30% + 4px);top:calc(100% - 4px);width:12px;height:16px;background:#fff;clip-path:polygon(0 0,100% 0,30% 100%)}
-.scrap .note{position:absolute;left:6%;bottom:7%;font-family:var(--H);font-size:clamp(16px,2vw,20px);transform:rotate(-3deg);max-width:38%;line-height:1.1;color:#2448A8}
+.scrap .note{position:absolute;left:6%;bottom:7%;font-family:var(--FH);font-size:clamp(16px,2vw,20px);transform:rotate(-3deg);max-width:38%;line-height:1.1;color:#2448A8}
 .scrap .toon.pop .fl-jump{animation:fljump .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes fljump{30%{transform:translateY(-22%) rotate(-6deg)}60%{transform:translateY(0) scale(1.06,.94)}}
 
@@ -67,7 +67,7 @@
 /* daily strip (old-school) */
 .fl-daily{background:var(--news);border:1px solid #cfc6aa;padding:18px clamp(12px,2.4vw,26px) 14px;box-shadow:0 2px 0 #d8ccb0,0 16px 34px rgba(0,0,0,.22);background-image:radial-gradient(rgba(0,0,0,.045) .8px,transparent 1.2px);background-size:5px 5px;transform:rotate(-.25deg)}
 .fd-mast{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 14px;border-bottom:3px double #111;padding-bottom:6px;margin-bottom:12px}
-.fd-logo{font-family:var(--H);font-size:clamp(34px,5vw,52px);line-height:.9;letter-spacing:.04em;background:#fff;border:3px solid #111;padding:4px 12px 0;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #111}
+.fd-logo{font-family:var(--FH);font-size:clamp(34px,5vw,52px);line-height:.9;letter-spacing:.04em;background:#fff;border:3px solid #111;padding:4px 12px 0;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #111}
 .fd-by{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:15px}
 .fd-ep{margin-left:auto;font-family:Georgia,serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
 .fd-row{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:12px}
@@ -207,7 +207,7 @@
 @media(max-width:860px){.fl-feature .ff-art{border-right:0;border-bottom:5px solid #000}}
 .fl-feature .ff-art .pol{position:absolute;left:6%;top:9%;width:52%;background:#fff;padding:2.5% 2.5% 9%;border:2px solid #222;box-shadow:4px 6px 0 rgba(0,0,0,.25);transform:rotate(-5deg)}
 .fl-feature .ff-art .pol img{display:block;width:100%;height:auto;aspect-ratio:1000/772;object-fit:cover}
-.fl-feature .ff-art .pol span{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-family:var(--H);font-size:clamp(14px,1.6vw,18px)}
+.fl-feature .ff-art .pol span{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-family:var(--FH);font-size:clamp(14px,1.6vw,18px)}
 .fl-feature .ff-art svg{position:absolute;right:3%;bottom:4%;width:58%;height:auto}
 .fl-feature .ff-tx{padding:22px 24px 24px}
 .fl-feature h2{margin:10px 0 6px;font-size:clamp(36px,5vw,60px);line-height:.92}
@@ -218,3 +218,7 @@
 .card .newtag{position:absolute;right:10px;top:10px;z-index:2}
 .cell>svg.mv{display:none}
 @media(max-width:700px){.cell>svg.dv{display:none}.cell>svg.mv{display:block}}
+
+/* phone tap targets */
+@media(max-width:700px){main .btn,main .ep-filter button,main .faq summary,main .transcript summary{min-height:44px}main .faq summary,main .transcript summary{padding:6px 0}}
+@media(max-width:500px){.scrap .note{font-size:13px;bottom:3%;max-width:36%}}

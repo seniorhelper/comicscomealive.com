@@ -99,3 +99,8 @@ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('for
 document.addEventListener('DOMContentLoaded',()=>{menu();guide();try{if(localStorage.getItem('cca-snd')==='1'){SND.on=true;document.addEventListener('pointerdown',()=>SND.init(),{once:true})}}catch(e){}
  document.dispatchEvent(new CustomEvent('cca-sound',{detail:SND.on}))});
 })();
+
+/* ink to life: sections start in black ink and bloom into color as they scroll into view */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('main>section,main>div,main>nav,main>article,footer.foot')).filter(function(e){return !e.hasAttribute('data-noink')&&!e.querySelector('[data-noink],canvas.k3d-cv,.k3d,#stage')&&!e.classList.contains('k3d')});if(!els.length)return;
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var e=x.target;io.unobserve(e);setTimeout(function(){e.classList.add('alive');setTimeout(function(){e.classList.remove('ink','alive')},1400)},120)}})},{threshold:0.18,rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){var r=e.getBoundingClientRect();e.classList.add('ink');if(r.height>innerHeight*1.6){io.unobserve(e);var o2=new IntersectionObserver(function(en){if(en[0].isIntersecting){o2.disconnect();e.classList.add('alive');setTimeout(function(){e.classList.remove('ink','alive')},1400)}},{threshold:0,rootMargin:'0px 0px -25% 0px'});o2.observe(e)}else io.observe(e)})})();

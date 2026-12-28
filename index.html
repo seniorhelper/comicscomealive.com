@@ -15,8 +15,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/cca.css?v=2">
-<link rel="stylesheet" href="/css/fluffles.css?v=1">
+<link rel="stylesheet" href="/css/cca.css?v=3">
+<link rel="stylesheet" href="/css/fluffles.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://comicscomealive.com/#page", "url": "https://comicscomealive.com/", "name": "Comics Come Alive | Animated Comics, Funny Comic Strips and Kids Learning Games", "description": "Free animated comics, old-school newspaper funnies, 3D choose-your-own-adventure comic worlds and educational games for kids. Family friendly, original and interactive.", "isPartOf": {"@id": "https://comicscomealive.com/#site"}, "inLanguage": "en-US", "publisher": {"@id": "https://comicscomealive.com/#org"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".hero .lede", ".faq"]}}, {"@type": "Organization", "@id": "https://comicscomealive.com/#org", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "logo": "https://comicscomealive.com/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Eye To Ad Media", "url": "https://eyetoad.com"}}, {"@type": "WebSite", "@id": "https://comicscomealive.com/#site", "name": "Comics Come Alive", "url": "https://comicscomealive.com/", "publisher": {"@id": "https://comicscomealive.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://comicscomealive.com/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Comics Come Alive free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every comic, 3D world and learning game on the site is free to read and play, with no account needed."}}, {"@type": "Question", "name": "Is it safe for young kids?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Everything is family friendly, there are no ads in the kids sections, and we do not collect information from kids. The optional face swap photo stays on your device and is never uploaded."}}, {"@type": "Question", "name": "Do I need a VR headset for the 3D worlds?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 3D worlds work on phones, tablets and computers. If you visit on a WebXR headset browser, a VR button appears so you can step inside."}}, {"@type": "Question", "name": "Who makes these comics?", "acceptedAnswer": {"@type": "Answer", "text": "Every character and story is original and made for this site. Comics Come Alive is powered by Eye To Ad Media, a Denver-headquartered marketing and web studio."}}, {"@type": "Question", "name": "Can my business get its own comic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We create custom branded comics, sponsored strips and sponsored 3D worlds. Sponsored content is always clearly labeled. Visit the Advertise page to start."}}, {"@type": "Question", "name": "What is the difference between a comic strip and a comic book?", "acceptedAnswer": {"@type": "Answer", "text": "A comic strip is a short story told in a few panels, often three or four, and is the kind of comic traditionally printed in newspapers. A comic book is a longer story spread over many pages and published on its own. Comics Come Alive has both kinds, plus animated and 3D comics you can explore."}}, {"@type": "Question", "name": "Why do comics use sound words like KAPOW and BOOM?", "acceptedAnswer": {"@type": "Answer", "text": "Those words are called onomatopoeia: words that imitate the sound they describe. Because a printed comic cannot make noise, artists draw sound words in big, bold lettering so readers can hear the action in their heads. Spotting them is a fun way for kids to learn a new vocabulary word."}}, {"@type": "Question", "name": "Can comics help kids who are learning to read?", "acceptedAnswer": {"@type": "Answer", "text": "They can be a friendly way in. Comics pair words with pictures, so the drawings give clues about what is happening, and short speech bubbles feel less overwhelming than a full page of text. Reading a strip together and talking about what each character might say next is an easy way to practice."}}]}]}</script>
 
 <!-- GA4 -->
@@ -84,51 +84,67 @@
 </style>
 
 <style>
-.sx{padding:22px 0 8px;overflow-x:clip}
-.sx .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center}
-.sx-kick{display:inline-block;font-family:var(--D);font-size:19px;letter-spacing:.08em;background:var(--red);color:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:4px 11px 3px;margin:0 0 14px;transform:rotate(-2deg)}
-.sx h1{font-family:var(--D);font-weight:400;font-size:clamp(42px,6.3vw,88px);line-height:.92;letter-spacing:.02em;margin:0;color:var(--yel);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--red),9px 9px 0 #000}
-.sx h1 span{display:block;white-space:nowrap}
-.sx h1 .in{color:#fff;text-shadow:5px 5px 0 var(--blue),9px 9px 0 #000;transform:rotate(-2.5deg);transform-origin:left center;animation:sxpunch .6s .25s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes sxpunch{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
-.sx-sub{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:18px 0 0;max-width:30ch}
-.sx .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.sx .cta .btn{font-size:clamp(22px,2.6vw,28px);padding:11px 20px 9px}
-.sx-stage{position:relative;display:block;aspect-ratio:13/10;width:100%;max-width:640px;justify-self:center;perspective:900px;text-decoration:none;--mx:0;--my:0}
-.sx-book{position:absolute;inset:9% 6% 12% 6%;border:5px solid #000;box-shadow:10px 10px 0 #000;background:#FFD91A url(/images/hero/book.jpg) center/cover;transform:rotateY(calc(var(--mx)*-7deg)) rotateX(calc(var(--my)*5deg)) rotate(-2deg);transition:transform .25s ease-out}
-.sx-book::after{content:"";position:absolute;inset:0;background:var(--dot);background-size:7px 7px;mix-blend-mode:multiply;opacity:.28}
-.sx-z,.sx-f{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(7px 9px 0 rgba(0,0,0,.32))}
-.sx-z{width:39%;right:-3%;top:-7%;transform:translate(calc(var(--mx)*22px),calc(var(--my)*16px));animation:sxfly 1s .35s cubic-bezier(.2,1.4,.4,1) both,sxbob 3.2s 1.4s ease-in-out infinite}
-.sx-f{width:47%;left:-5%;bottom:-3%;transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-9px));animation:sxup .8s .7s cubic-bezier(.2,1.5,.4,1) both,sxsniff 4s 1.6s ease-in-out infinite}
-@keyframes sxfly{from{transform:translate(-110%,60%) scale(.25) rotate(-25deg);opacity:0}}
-@keyframes sxbob{50%{margin-top:-10px}}
-@keyframes sxup{from{transform:translateY(70%) scale(.6);opacity:0}}
-@keyframes sxsniff{0%,100%{rotate:0deg}45%{rotate:-2.2deg}55%{rotate:1.5deg}}
-.sx-w{position:absolute;font-family:var(--D);letter-spacing:.03em;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;pointer-events:none;animation:sxstamp .45s cubic-bezier(.2,1.7,.4,1) both}
-.sx-w.a{left:42%;bottom:13%;font-size:clamp(26px,4.4vw,52px);color:#FF7AB8;rotate:-7deg;animation-delay:1.25s}
-.sx-w.b{right:33%;top:1%;font-size:clamp(28px,4.8vw,58px);color:var(--yel);rotate:6deg;animation-delay:1s}
-@keyframes sxstamp{from{scale:3;opacity:0}}
-.sx-tap{position:absolute;right:3%;bottom:2%;font-family:var(--D);font-size:clamp(16px,2vw,21px);letter-spacing:.05em;color:#000;background:#fff;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:5px 11px 4px}
-.sx-stage:hover .sx-tap,.sx-stage:focus-visible .sx-tap{background:var(--yel)}
-@media(max-width:900px){.sx{padding-top:14px}.sx .wrap{grid-template-columns:1fr;gap:20px}.sx-sub{margin-top:12px}.sx .cta{margin-top:14px}.sx-stage{max-width:520px}}
-@media(prefers-reduced-motion:reduce){.sx h1 .in,.sx-z,.sx-f,.sx-w{animation:none}.sx-book{transition:none}}
+.ih{padding:26px 0 14px;overflow-x:clip}
+.ih .wrap{display:grid;grid-template-columns:1fr 1.22fr;gap:26px;align-items:center}
+.ih-kick{display:inline-block;font-family:var(--H);font-size:21px;line-height:1;background:var(--capc);border:3px solid var(--ink);border-radius:var(--rough);padding:7px 14px 6px;margin:0 0 16px;rotate:-1.5deg}
+.ih h1{font-family:var(--D);font-weight:400;font-size:clamp(44px,6.1vw,90px);line-height:.94;margin:0;color:var(--ink)}
+.ih h1 span{display:block;white-space:nowrap}
+.ih h1 .in{color:var(--red);text-shadow:4px 4px 0 var(--yel),8px 8px 0 var(--ink);rotate:-2.5deg;transform-origin:left center;margin-top:.06em;animation:ihink 1.5s .5s both}
+@keyframes ihink{0%{color:var(--ink);text-shadow:0 0 0 transparent,0 0 0 transparent;scale:1}55%{scale:1.07}100%{scale:1}}
+.ih-sub{font-family:var(--H);font-size:clamp(21px,2.4vw,27px);line-height:1.25;margin:22px 0 0;max-width:27ch}
+.ih .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.ih .cta .btn{font-size:clamp(21px,2.3vw,26px);padding:13px 22px 11px}
+.ih-stage{position:relative;display:block;width:100%;max-width:740px;justify-self:center;aspect-ratio:1200/880;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.ih-page{position:absolute;inset:4% 3% 7% 3%;rotate:-2.2deg;border:4px solid var(--ink);box-shadow:10px 12px 0 var(--ink);background:#f6efdc;overflow:hidden}
+.ih-page img,.ih-page canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ih-page img{filter:grayscale(1) contrast(1.15)}
+.ih-on .ih-page img{filter:none}
+.ih-shard{position:absolute;width:9%;aspect-ratio:1;background:#fffdf5;border:3px solid var(--ink);clip-path:polygon(0 0,100% 30%,35% 100%);opacity:0;animation:ihshard .7s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes ihshard{from{opacity:0;translate:0 0;scale:.2}to{opacity:1}}
+.ih-spr{position:absolute;background-repeat:no-repeat;background-size:500% 400%;pointer-events:none;filter:drop-shadow(6px 9px 0 rgba(20,18,26,.3))}
+.ih-z{width:34%;aspect-ratio:300/391;right:-1%;top:-9%;background-image:url(/images/hero/zman-sprite.webp);animation:ihfly 1s .9s cubic-bezier(.2,1.3,.4,1) both}
+.ih-f{width:46%;aspect-ratio:380/295;left:-4%;bottom:-4%;background-image:url(/images/hero/fluffles-sprite.webp);animation:ihup .8s 1.2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ihfly{from{translate:-95% 85%;scale:.2;rotate:-25deg;opacity:0}}
+@keyframes ihup{from{translate:35% 10%;scale:.3;opacity:0}}
+.ih-w{position:absolute;font-family:var(--D);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;pointer-events:none;animation:ihstamp .45s cubic-bezier(.2,1.7,.4,1) both}
+.ih-w.a{left:41%;bottom:17%;font-size:clamp(24px,4vw,50px);color:#FF7AB8;rotate:-8deg;animation-delay:1.7s}
+.ih-w.b{right:30%;top:3%;font-size:clamp(26px,4.4vw,56px);color:var(--yel);rotate:7deg;animation-delay:1.45s}
+@keyframes ihstamp{from{scale:3;opacity:0}}
+.ih-tap{position:absolute;right:1%;bottom:-5%;font-family:var(--H);font-size:clamp(17px,2vw,22px);line-height:1;background:#fff;border:3px solid var(--ink);border-radius:var(--rough);box-shadow:3px 4px 0 var(--ink);padding:8px 13px 7px}
+.ih-stage:hover .ih-tap,.ih-stage:focus-visible .ih-tap{background:var(--yel)}
+.hero .h-hero{font-size:clamp(34px,5vw,62px)}
+@media(max-width:900px){.ih{padding-top:16px}.ih .wrap{grid-template-columns:1fr;gap:22px}.ih-sub{margin-top:14px}.ih .cta{margin-top:16px}.ih-stage{max-width:540px}.ih-kick{margin-bottom:12px;font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ih h1 .in,.ih-z,.ih-f,.ih-w,.ih-shard{animation:none;opacity:1}.ih-page img{filter:none}.ih-page canvas{display:none}}
 </style>
-<section class="sx"><div class="wrap">
+<section class="ih" data-noink><div class="wrap">
  <div>
-  <p class="sx-kick">NEW! VR COMICS</p>
+  <p class="ih-kick">Free. Nothing to download.</p>
   <h1><span>Comics you can</span><span class="in">step inside</span></h1>
-  <p class="sx-sub">Free 3D comics for your VR headset, phone or computer. Nothing to download.</p>
+  <p class="ih-sub">3D comics that wrap around you, in a VR headset or on any screen.</p>
   <div class="cta"><a class="btn red" href="/vr-comics/play/">Step inside now</a><a class="btn go" href="/animated-comics/">Read the comics</a></div>
  </div>
- <a class="sx-stage" id="sxStage" href="/vr-comics/play/" aria-label="Step inside a 3D comic: Z-Man flies out of an open comic book while Fluffles the guinea pig peeks over the edge">
-  <span class="sx-book"></span>
-  <img class="sx-z" src="/images/hero/zman.webp" alt="" width="560" height="718" fetchpriority="high">
-  <img class="sx-f" src="/images/hero/fluffles.webp" alt="" width="640" height="497" fetchpriority="high">
-  <span class="sx-w b" aria-hidden="true">ZOOM!</span><span class="sx-w a" aria-hidden="true">WHEEK!</span>
-  <span class="sx-tap">Tap to step inside ▶</span>
+ <a class="ih-stage" id="ihStage" href="/vr-comics/play/" aria-label="Step inside a 3D comic. A black and white newspaper comic page turns to color while Z-Man flies out of it and Fluffles the guinea pig climbs out.">
+  <span class="ih-page"><img src="/images/hero/funnies.jpg" alt="" width="1200" height="880" fetchpriority="high"><canvas id="ihInk" aria-hidden="true"></canvas></span>
+  <span class="ih-shard" style="left:33%;top:8%;rotate:-20deg;animation-delay:.75s"></span><span class="ih-shard" style="left:58%;top:10%;rotate:70deg;animation-delay:.82s"></span><span class="ih-shard" style="left:30%;top:68%;rotate:-110deg;animation-delay:.88s"></span><span class="ih-shard" style="left:60%;top:72%;rotate:160deg;animation-delay:.94s"></span>
+  <span class="ih-spr ih-z" data-spr></span><span class="ih-spr ih-f" data-spr></span>
+  <span class="ih-w b" aria-hidden="true">ZOOM!</span><span class="ih-w a" aria-hidden="true">WHEEK!</span>
+  <span class="ih-tap">Rub the page. Watch it come alive.</span>
  </a>
 </div></section>
-<script>(function(){var s=document.getElementById('sxStage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches)return;addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width)).toFixed(3));s.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height)).toFixed(3))},{passive:true})})();</script>
+<script>(function(){var st=document.getElementById('ihStage'),cv=document.getElementById('ihInk');if(!st||!cv)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* characters: 20-frame sprite sheets, played forward then back */
+var sp=[].slice.call(st.querySelectorAll('[data-spr]')),f=0,dir=1,vis=true;if(!rm){setInterval(function(){if(!vis||document.hidden)return;f+=dir;if(f>=19||f<=0)dir=-dir;var x=(f%5)*25,y=Math.floor(f/5)*33.3333;sp.forEach(function(e){e.style.backgroundPosition=x+'% '+y+'%'})},83)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(st);
+if(rm)return;
+/* ink layer: a black and white copy of the page that is rubbed away to show the color underneath */
+var img=cv.previousElementSibling,g=cv.getContext('2d'),W=600,H=440,ready=false,left=1;cv.width=W;cv.height=H;
+function start(){try{g.drawImage(img,0,0,W,H);var d=g.getImageData(0,0,W,H),p=d.data;for(var i=0;i<p.length;i+=4){var v=p[i]*.3+p[i+1]*.59+p[i+2]*.11;v=(v-128)*1.25+128;v=v<0?0:v>255?255:v;p[i]=v*.985+3;p[i+1]=v*.96+3;p[i+2]=v*.9+3}g.putImageData(d,0,0);g.globalCompositeOperation='destination-out';ready=true;st.classList.add('ih-on');bloom()}catch(e){cv.style.display='none';st.classList.add('ih-on')}}
+function splat(x,y,r){if(!ready)return;g.beginPath();g.arc(x,y,r,0,7);g.fill();for(var i=0;i<7;i++){var a=Math.random()*6.283,d=r*(.75+Math.random()*.6),q=r*(.12+Math.random()*.3);g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,q,0,7);g.fill()}}
+function bloom(){var t0=performance.now();(function step(now){var k=Math.min(1,(now-t0-700)/1500);if(k>0){var r=k*k*(3-2*k)*150;for(var i=0;i<6;i++){var a=Math.random()*6.283;splat(W/2+Math.cos(a)*r*.9,H*.56+Math.sin(a)*r*1.15,10+r*.16)}}if(k<1)requestAnimationFrame(step);else idle()})(t0)}
+function idle(){var n=0,id=setInterval(function(){if(!vis||document.hidden)return;splat(Math.random()*W,Math.random()*H,26+Math.random()*34);if(++n>70){clearInterval(id);cv.style.transition='opacity 1.5s';cv.style.opacity=0}},420)}
+function at(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+var hero=st.closest('section');hero.addEventListener('pointermove',function(e){var p=at(e);if(p[0]>-40&&p[0]<W+40&&p[1]>-40&&p[1]<H+40)splat(p[0],p[1],30)},{passive:true});
+if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start)})();</script>
 <section class="hero"><div class="wrap">
  <div>
   <h2 class="h-hero"><span>Comics</span> <span>Come</span> <span>Alive!</span></h2>
@@ -213,7 +229,7 @@
 </footer>
 <div class="sig"><a rel="nofollow" href="https://eyetoad.com"><svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 28 C16 28 1 18.5 1 9 A7.5 7.5 0 0 1 16 5 A7.5 7.5 0 0 1 31 9 C31 18.5 16 28 16 28Z" fill="#E8242A"/></svg><span>Need a website?</span></a></div>
 <script>window.CCA=window.CCA||{};CCA.NAV=[["/", "Home"], ["/fluffles/", "Fluffles"], ["/animated-comics/", "Animated Comics"], ["/newspaper-comics/", "Daily Funnies"], ["/sunday-comics/", "Sunday Comics"], ["/kids-learning-games/", "Kids World"], ["/princess-games/", "Princess Castle"], ["/vr-comics/", "VR Comics"], ["/krav-maga-game/", "Kapow's Dojo"], ["/bedtime-stories/", "Bedtime Stories"], ["/make-your-own-comic/", "Make a Comic"], ["/advertise/", "Advertise"]];</script>
-<script src="/js/cca.js?v=2"></script>
+<script src="/js/cca.js?v=3"></script>
 
 <script>
 if(/^#(kids|teens|adults|pop)$/.test(location.hash))location.replace('/animated-comics/'+location.hash);
