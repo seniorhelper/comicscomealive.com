@@ -42,7 +42,7 @@ void main(){ vC = aCol; vE = aE;
   mm = modelMatrix * instanceMatrix;
   #endif
   vec4 w = mm * vec4(transformed, 1.0); vP = w.xyz; vN = mat3(mm) * objectNormal; gl_Position = projectionMatrix * viewMatrix * w; }`;
-/** painted prop material: colour and glow come from the geometry */
+/** painted prop material: color and glow come from the geometry */
 const propMat = (o = {}) => new THREE.ShaderMaterial({ side: o.side ?? THREE.FrontSide, uniforms: { ...L, uGloss: { value: o.gloss ?? 0.35 }, uRim: { value: o.rim ?? 0.5 } }, vertexShader: VERT, fragmentShader: `${COMMON} varying vec3 vP, vN, vC; varying float vE; uniform float uGloss, uRim; void main(){ vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 c = shade(vC, N, vP, 1.0, uGloss, uRim); c = mix(c, vC * 1.25, vE); gl_FragColor = vec4(haze(c, vP), 1.0); ${END} }` });
 const inkMat = (w, o = {}) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { uW: { value: w } }, vertexShader: `uniform float uW; void main(){ mat4 mm = modelMatrix;
   #ifdef USE_INSTANCING
@@ -98,7 +98,7 @@ function sculpt(S, lo, hi, h) {
 }
 
 // ================================================================ dragons
-// one body plan, in metres, facing +Z. Bones: 0 body, 1 head, 2 arm+x, 3 arm-x, 4 wing+x, 5 wing-x, 6-8 tail, 9 feet
+// one body plan, in meters, facing +Z. Bones: 0 body, 1 head, 2 arm+x, 3 arm-x, 4 wing+x, 5 wing-x, 6-8 tail, 9 feet
 const PIV = [[0, 0.16, 0], [0, 0.6, 0], [0.21, 0.53, 0.05], [-0.21, 0.53, 0.05], [0.12, 0.52, -0.2], [-0.12, 0.52, -0.2], [0, 0.2, -0.2], [0.14, 0.1, -0.5], [0.38, 0.13, -0.62], [0, 0, 0]], PAR = [9, 0, 0, 0, 0, 0, 0, 6, 7, -1];
 const EYES = { x: 0.128, y: 0.93, z: 0.195 };
 function plan(old) {

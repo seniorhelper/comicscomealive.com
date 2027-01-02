@@ -41,7 +41,7 @@ void main(){ vC = aCol; vX = aX; vU = uv; mat4 mm = modelMatrix;
   mm = modelMatrix * instanceMatrix;
   #endif
   vec4 w = mm * vec4(position, 1.0); vP = w.xyz; vN = mat3(mm) * normal; gl_Position = projectionMatrix * viewMatrix * w; }`;
-/** painted prop: colour, glow and shine come from the geometry */
+/** painted prop: color, glow and shine come from the geometry */
 const propMat = () => new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: L, vertexShader: VERT, fragmentShader: `${COMMON} varying vec3 vP, vN, vC; varying vec2 vX; void main(){ vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N; vec3 c = mix(shade(vC, N, vP, vX.y), vC, vX.x); gl_FragColor = vec4(film(c, vP), 1.0); ${END} }` });
 const inkMat = (w) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { uW: { value: w } }, vertexShader: `uniform float uW; void main(){ vec4 p = modelMatrix * vec4(position, 1.0); vec3 n = normalize(mat3(modelMatrix) * normal); p.xyz += n * uW * clamp(distance(p.xyz, cameraPosition) / 2.6, 0.5, 1.9); gl_Position = projectionMatrix * viewMatrix * p; }`, fragmentShader: `void main(){ gl_FragColor = vec4(0.003, 0.003, 0.009, 1.0); ${END} }` });
 /** a real cast shadow: the mesh squashed onto the back wall, away from the light */

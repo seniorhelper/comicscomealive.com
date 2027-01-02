@@ -6,7 +6,7 @@ import { loadCavy, loadHair, cavyLight, cavyMaterial, Cavy } from '../lib/cavy.j
 const keep = (root) => root.traverse((n) => { if (n.geometry) n.geometry.userData.keep = true; const ms = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : []; for (const m of ms) { m.userData.keep = true; for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) if (m[k]) m[k].userData.keep = true; } });
 let flP = null, zP = null;
 
-/** Fluffles. size = body length in metres. Returns the Cavy: .obj (group), .b.head, .set({munch, walk, sniff, look, pet}), .hop(), .wheek(), .yawn(), .update(dt, lookAtPoint) */
+/** Fluffles. size = body length in meters. Returns the Cavy: .obj (group), .b.head, .set({munch, walk, sniff, look, pet}), .hop(), .wheek(), .yawn(), .update(dt, lookAtPoint) */
 export function loadFluffles(E, size = 1.5) {
   if (!flP) flP = (async () => {
     const [model, hair] = await Promise.all([loadCavy('fluffles.bin?v=1'), loadHair(E.renderer)]); hair.userData.keep = true;

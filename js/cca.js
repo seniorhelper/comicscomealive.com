@@ -1,4 +1,4 @@
-/* Comics Come Alive: shared script (menu, Captain Kapow guide, sound, face capture) */
+/* Comics Come Alive: shared script (menu, Captain Kapow guide, sound, forms) */
 (function(){
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -36,18 +36,8 @@ CCA.speak=(text,o={})=>{if(!('speechSynthesis' in window)||!CCA.voiceOn)return;s
  const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)US/i.test(v.lang));if(vs.length)u.voice=vs.find(v=>/natural|samantha|aria|jenny|google us/i.test(v.name))||vs[0];speechSynthesis.speak(u)};
 CCA.voiceOn=false;
 
-/* ---------- face swap (camera stays on this device, nothing is uploaded) ---------- */
-CCA.face={get(){try{return localStorage.getItem('cca-face')}catch(e){return null}},clear(){try{localStorage.removeItem('cca-face')}catch(e){}document.dispatchEvent(new CustomEvent('cca-face',{detail:null}))},
- capture(){return new Promise(res=>{const m=document.createElement('div');m.className='menu on';m.style.display='block';m.innerHTML=`<div class="panelbox" style="max-width:440px;margin:0 auto;text-align:center">
-  <h2 class="h2">Put your face in the comic!</h2><p style="font-weight:400;margin:0 0 10px">Line your face up in the circle. Your photo stays on this device and is never uploaded.</p>
-  <div style="position:relative;width:260px;height:260px;margin:0 auto;border:4px solid #000;border-radius:50%;overflow:hidden;background:#000"><video playsinline autoplay muted style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1)"></video></div>
-  <div class="kp-row" style="justify-content:center;margin-top:12px"><button type="button" data-a="snap">Snap it!</button><button type="button" data-a="x">Cancel</button></div><p class="kp-note" data-msg></p></div>`;
-  document.body.appendChild(m);const v=$('video',m);let st=null;const done=val=>{if(st)st.getTracks().forEach(t=>t.stop());m.remove();res(val)};
-  navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:640}}).then(s=>{st=s;v.srcObject=s}).catch(()=>{$('[data-msg]',m).textContent='Camera not available. Check your browser permission and try again.'}):($('[data-msg]',m).textContent='This browser does not support the camera.');
-  m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='x')return done(null);if(!v.videoWidth)return;
-   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const s=Math.min(v.videoWidth,v.videoHeight)*.78;x.translate(256,0);x.scale(-1,1);
-   x.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2-s*.04,s,s,0,0,256,256);const url=c.toDataURL('image/jpeg',.85);try{localStorage.setItem('cca-face',url)}catch(e){}
-   document.dispatchEvent(new CustomEvent('cca-face',{detail:url}));SND.chime();done(url)})})}};
+/* The old face swap is gone. Erase any photo it saved on this device. */
+try{localStorage.removeItem('cca-face')}catch(e){}
 
 /* ---------- menu ---------- */
 function menu(){const btn=$('.menubtn'),m=$('.menu');if(!btn||!m)return;const x=$('.menu-close',m);

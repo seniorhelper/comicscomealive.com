@@ -9,7 +9,7 @@ const rnd = (i, k = 0) => ((Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1 + 
 const rgb = (h) => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];
 
 // ================================================================ the ink and watercolor look
-// One shared set of uniforms. uR is how far the color has spread (in metres) from uO. Outside of it everything is pen on paper.
+// One shared set of uniforms. uR is how far the color has spread (in meters) from uO. Outside of it everything is pen on paper.
 const U = { uNz: { value: null }, uO: { value: V() }, uR: { value: 0 }, uNight: { value: 0 }, uT: { value: 0 }, uL: { value: V(0.42, 0.72, 0.55).normalize() }, uPaper: { value: V(...rgb(CREAM)) }, uInk: { value: V(...rgb(INK)) }, uFogC: { value: V(...rgb(0xd5efff)) }, uFog: { value: new THREE.Vector2(9, 34) } };
 /** small tiling noise picture: r = soft washes, g = paper grain, b = line wobble */
 function noiseTex() {
@@ -233,7 +233,7 @@ function analyse(r) {
   const top = new Float32Array(w); for (let x = 0; x < w; x++) { let y = y0; while (y <= y1 && !ins[y * W + x + x0]) y++; top[x] = y > y1 ? 0 : (y1 - y) / H * BH; }
   return (r.a = { W, H, ins, dOut, z, pic, x0, x1, y0, y1, ex, ey, top, w: w / W * BW, h: h / H * BH });
 }
-/** a drawing blown up like a balloon, with eyes. Its feet are at the origin of g. o: { h or w (metres), step, legs, mouth, noEyes, parent } */
+/** a drawing blown up like a balloon, with eyes. Its feet are at the origin of g. o: { h or w (meters), step, legs, mouth, noEyes, parent } */
 function alive(E, r, o = {}) {
   const A = analyse(r), { W, H } = A, step = o.step || 2, S = o.w ? Math.min(o.w / A.w, (o.maxH || 9) / A.h) : Math.min(o.h / A.h, (o.maxW || o.h * 1.6) / A.w), cx = (A.x0 + A.x1) / 2, TH = 0.12, OUT = 3.3 + step * 0.9;
   const nx = Math.floor((W - 1) / step) + 1, ny = Math.floor((H - 1) / step) + 1, id = new Int32Array(nx * ny).fill(-1), P = [], UV = [], I = [], near = (a, b) => A.dOut[Math.min(H - 1, b * step) * W + Math.min(W - 1, a * step)] < OUT; const cells = []; for (let b = 0; b < ny - 1; b++) for (let a = 0; a < nx - 1; a++) if (near(a, b) || near(a + 1, b) || near(a, b + 1) || near(a + 1, b + 1)) cells.push([a, b]);

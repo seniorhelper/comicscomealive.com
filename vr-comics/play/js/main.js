@@ -13,16 +13,15 @@ const covers = {};   // rendered cover pictures, if they loaded
 const loadImg = (src) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const seen = () => { try { return JSON.parse(localStorage.getItem('cca-vr-read') || '[]'); } catch (e) { return []; } }, markSeen = (id) => { try { const s = seen(); if (!s.includes(id)) { s.push(id); localStorage.setItem('cca-vr-read', JSON.stringify(s)); } } catch (e) {} };
 const cta = (o) => { const a = $('cta'); if (!a) return; if (o) { a.textContent = o[0] + ' →'; a.href = o[1]; a.hidden = false; } else a.hidden = true; };
-const track = (name, p) => { try { window.gtag && window.gtag('event', name, p); } catch (e) {} };
 
 // ---------------------------------------------------------------- reading a comic
 function play(story, i = 0) {
-  const n = story.panels.length; i = Math.max(0, Math.min(n - 1, i)); cta(null); if (i === 0) track('vr_comic_start', { comic: story.id });
+  const n = story.panels.length; i = Math.max(0, Math.min(n - 1, i)); cta(null);
   return E.go(async () => {
     let shown = false; const home = () => hub();
     const C = {
       done(o = {}) { if (shown) return; shown = true; if (Q.get('shot')) return; if (i < n - 1) nextButton(E, () => play(story, i + 1), o); },
-      end(o = {}) { if (shown) return; shown = true; if (Q.get('shot')) return; markSeen(story.id); track('vr_comic_finish', { comic: story.id }); const nx = STORIES[(STORIES.indexOf(story) + 1) % STORIES.length]; E.snd.ding();
+      end(o = {}) { if (shown) return; shown = true; if (Q.get('shot')) return; markSeen(story.id); const nx = STORIES[(STORIES.indexOf(story) + 1) % STORIES.length]; E.snd.ding();
         E.button('Next comic ▶', E.narrow ? [0.42, 0.52, -1.75] : [0.98, 0.62, -1.55], () => play(nx, 0), { w: 0.6, color: '#1fb655', delay: 0.9 }); E.button('↺ Read again', E.narrow ? [0.42, 0.26, -1.75] : [0.98, 0.33, -1.5], () => play(story, 0), { w: 0.46, color: '#ff8a1f', delay: 1.1, quiet: true }); if (o.link) cta(o.link); },
     };
     if (!Q.get('shot')) homeButton(E, home);
@@ -80,7 +79,7 @@ async function hubScene() {
 const card = $('start'), msg = $('startMsg');
 async function begin(vr) {
   E.snd.wake(); if (vr) { try { await E.enterVR(); } catch (e) { msg.textContent = 'The headset did not start VR. You can still play on this screen.'; return; } }
-  card.hidden = true; document.body.classList.add('playing'); E.resize(); track('vr_comics_enter', { mode: vr ? 'vr' : 'screen' });
+  card.hidden = true; document.body.classList.add('playing'); E.resize();
 }
 E.onEnter = () => { if (!E.root || E.root.userData.leave) return; E.root.userData.leave = true; E.button('Leave VR ✕', [1.35, 0.3, -1.4], () => E.exitVR(), { w: 0.4, color: '#555555', quiet: true, pop: false }); };
 E.onExit = () => { card.hidden = false; document.body.classList.remove('playing'); $('playScreen').textContent = 'Keep reading on this screen'; };

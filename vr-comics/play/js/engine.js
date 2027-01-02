@@ -97,7 +97,7 @@ export class ComicVR {
   /** true on an upright phone screen, where things far to the side are off screen */
   get narrow() { return !this.inXR && this.camera.aspect < 0.85; }
   // ---------- comic look
-  /** toon material. Every toon surface starts as grey ink on paper and floods with color in a wave that rolls out from the reader. */
+  /** toon material. Every toon surface starts as gray ink on paper and floods with color in a wave that rolls out from the reader. */
   toon(color, o = {}) { const m = new THREE.MeshToonMaterial({ color, gradientMap: this._grad, ...o }), U = this.lifeU;
     m.onBeforeCompile = (s) => { s.uniforms.uRev = U.uRev; s.uniforms.uRim = U.uRim;
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vCW;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 cw = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n cw = instanceMatrix * cw;\n#endif\n vCW = (modelMatrix * cw).xyz; }');
@@ -108,7 +108,7 @@ export class ComicVR {
     m.customProgramCacheKey = () => 'life1'; return m; }
   flat(color, o = {}) { return new THREE.MeshBasicMaterial({ color, ...o }); }
   inkMat(w) { let m = this._ink.get(w); if (!m) { m = new THREE.MeshBasicMaterial({ color: 0x14121a, side: THREE.BackSide }); m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n transformed += normalize(normal) * ${w.toFixed(4)};`); }; m.customProgramCacheKey = () => 'ink' + w; m.userData.keep = true; this._ink.set(w, m); } return m; }
-  /** a toon mesh with a printed ink outline. o: { p, r, s, ink (width in metres, 0 = none), parent, mat } */
+  /** a toon mesh with a printed ink outline. o: { p, r, s, ink (width in meters, 0 = none), parent, mat } */
   prim(geo, color, o = {}) {
     const m = new THREE.Mesh(geo, o.mat || this.toon(color)); if (o.p) m.position.set(...o.p); if (o.r) m.rotation.set(...o.r); if (o.s !== undefined) { if (typeof o.s === 'number') m.scale.setScalar(o.s); else m.scale.set(...o.s); }
     const w = o.ink === undefined ? 0.012 : o.ink; if (w) { const box = geo.type === 'BoxGeometry' && geo.parameters, k = new THREE.Mesh(geo, this.inkMat(box ? 0 : w)); if (box) k.scale.set(1 + 2 * w / (box.width * m.scale.x), 1 + 2 * w / (box.height * m.scale.y), 1 + 2 * w / (box.depth * m.scale.z)); k.userData.ink = true; m.add(k); }
@@ -116,7 +116,7 @@ export class ComicVR {
   }
   setSky(o = {}) { const u = this.skyU; if (o.top !== undefined) u.uTop.value.set(o.top); if (o.bot !== undefined) u.uBot.value.set(o.bot); if (o.dot !== undefined) u.uDot.value.set(o.dot); u.uRay.value = o.rays || 0; u.uDotAmt.value = o.dots ?? 1; if (o.rayDir) u.uRayDir.value.set(...o.rayDir).normalize(); if (o.hemi) { this.hemi.color.set(o.hemi[0]); this.hemi.groundColor.set(o.hemi[1]); this.hemi.intensity = o.hemi[2] ?? 1.5; } if (o.sun) { this.sun.color.set(o.sun[0]); this.sun.intensity = o.sun[1]; if (o.sun[2]) this.sun.position.set(...o.sun[2]); } this.scene.fog = o.fog ? new THREE.Fog(o.fog[0], o.fog[1], o.fog[2]) : null; }
   tex(canvas) { const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-  /** paint a canvas and get a flat mesh of it. w = width in metres */
+  /** paint a canvas and get a flat mesh of it. w = width in meters */
   art(pw, ph, w, draw, o = {}) { const c = document.createElement('canvas'); c.width = pw; c.height = ph; draw(c.getContext('2d'), pw, ph); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * ph / pw), new (o.lit ? THREE.MeshToonMaterial : THREE.MeshBasicMaterial)({ map: this.tex(c), transparent: o.alpha !== false, side: o.side ?? THREE.DoubleSide, depthWrite: o.alpha === false, fog: false, alphaTest: o.alpha === false ? 0 : 0.02, ...(o.lit ? { gradientMap: this._grad } : {}) })); if (o.p) m.position.set(...o.p); if (o.r) m.rotation.set(...o.r); (o.parent || this.root).add(m); return m; }
   /** a speech bubble, caption box, shout or button. kind: say | cap | shout | think | btn | title */
   bubble(text, o = {}) {
@@ -141,7 +141,7 @@ export class ComicVR {
   sfx(text, p, o = {}) { const m = this.bubble(text, { kind: 'title', w: o.w || 0.7, fs: 110, ink: o.color || '#ffd91a', p, pop: false, depth: false }); const rz = (Math.random() - 0.5) * 0.5, y0 = p[1]; m.userData.tilt = rz; this.tween(o.dur || 1.3, (k) => { m.scale.setScalar(k < 0.2 ? ease.back(k / 0.2) : 1 + 0.15 * k); m.position.y = y0 + 0.25 * k; m.material.opacity = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1; }, ease.lin).then(() => this.drop(m)); return m; }
   drop(o) { if (!o) return; const i = this.boards.indexOf(o); if (i >= 0) this.boards.splice(i, 1); this.hits = this.hits.filter((h) => h.obj !== o); if (o.parent) o.parent.remove(o); o.traverse((n) => { if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose(); const ms = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : []; for (const m of ms) if (!m.userData.keep) { if (m.map && !m.map.userData.keep) m.map.dispose(); m.dispose(); } }); }
   // ---------- things you can pick
-  /** o: { r (pick radius, metres), on(), touch (also fires when a hand reaches toward it), reach (how close the hand must get), dwell (seconds), y (ring lift) } */
+  /** o: { r (pick radius, meters), on(), touch (also fires when a hand reaches toward it), reach (how close the hand must get), dwell (seconds), y (ring lift) } */
   hit(obj, o) { const h = { obj, r: o.r || 0.25, on: o.on, touch: !!o.touch, reach: o.reach || (o.r || 0.25) * 0.85, dwell: o.dwell || 1.1, y: o.y || 0, live: true, in: false, cool: 0 }; this.hits.push(h); return h; }
   button(text, p, on, o = {}) { const b = this.bubble(text, { kind: 'btn', w: o.w || 0.62, p, ...o }); const h = this.hit(b, { r: (o.w || 0.62) * 0.42, on: () => { this.snd.pop(); on(); } }); b.userData.hit = h; return b; }
   _pick(org, dir) { let best = null, bd = 1e9; for (const h of this.hits) { if (!h.live || !h.obj.parent) continue; h.obj.getWorldPosition(_c); _c.y += h.y; _d.subVectors(_c, org); const along = _d.dot(dir); if (along < 0.15) continue; const miss = Math.sqrt(Math.max(0, _d.lengthSq() - along * along)); if (miss < h.r && along < bd) { bd = along; best = h; } } return best; }
@@ -172,7 +172,7 @@ export class ComicVR {
   /** slow drifting paper flecks: depth cues that make a set feel like a place */
   _motes() { if (this.noMotes || !this.root) { this.noMotes = false; return; } const n = 70, g = new THREE.PlaneGeometry(0.035, 0.035), im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false, fog: false }), n), P = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = V(1, 1, 1), p = V(); for (let i = 0; i < n; i++) { const a = Math.random() * TAU, r = 1.6 + Math.random() * 7; P.push([Math.sin(a) * r, 0.3 + Math.random() * 4.2, Math.cos(a) * r, Math.random() * TAU, 0.4 + Math.random()]); } im.frustumCulled = false; im.renderOrder = 5; this.root.add(im); this.onUpdate((dt, t) => { for (let i = 0; i < n; i++) { const a = P[i]; p.set(a[0] + 0.25 * Math.sin(t * 0.3 * a[4] + a[3]), a[1] + 0.2 * Math.sin(t * 0.23 * a[4] + a[3] * 2), a[2] + 0.25 * Math.cos(t * 0.27 * a[4] + a[3])); e.set(t * 0.4 * a[4] + a[3], t * 0.3 + a[3], 0); m.compose(p, q.setFromEuler(e), s); im.setMatrixAt(i, m); } im.instanceMatrix.needsUpdate = true; }); }
   clear() { this.lockLook = false; this.hits.length = 0; this.updaters.length = 0; this.boards.length = 0; this.lifeU.uRev.value = 999; this.skyU.uLife.value = 1; for (const t of this.tweens) if (t.root === this.root && t.fn !== undefined && !t.keep) t.dead = true; this.tweens = this.tweens.filter((t) => !t.dead); this.ring.visible = false; this.hover = null; if (this.root) { const r = this.root; this.scene.remove(r); r.traverse((n) => { if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose(); const ms = n.material ? (Array.isArray(n.material) ? n.material : [n.material]) : []; for (const m of ms) if (!m.userData.keep) { for (const k of ['map', 'alphaMap']) if (m[k] && !m[k].userData.keep) m[k].dispose(); m.dispose(); } }); this.root = null; } }
-  /** put the reader back at the centre of the panel, facing it, whatever chair or recliner they are in */
+  /** put the reader back at the center of the panel, facing it, whatever chair or recliner they are in */
   recenter() {
     if (!this.inXR) { this.yaw = 0; this.pitch = 0; return; }
     const c = this.camera, p = c.position; if (!this._seen && p.x === 0 && p.z === 0 && Math.abs(p.y - EYE) < 1e-6) { this._recenterIn = 0.3; return; } this._seen = true;   // no head pose yet: try again shortly

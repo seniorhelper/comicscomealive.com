@@ -55,7 +55,7 @@ const warp = (geo, fn) => { const p = geo.attributes.position, v = V(); for (let
 const leaf = (l, w, bend = 0.3, notch = 0) => warp(new THREE.SphereGeometry(1, 7, 10), (v) => { const t = (v.y + 1) / 2, k = Math.sin(Math.min(1, t * 1.02) * Math.PI) ** 0.75 * (1 - 0.35 * t) * (1 - notch * Math.abs(Math.sin(t * 15))), r = Math.max(0.05, Math.sqrt(Math.max(0, 1 - v.y * v.y))); v.x = v.x / r * k * w; v.z = v.z * 0.035 * l + bend * l * t * t - Math.abs(v.x) * 0.18; v.y = t * l; });
 class Kit {
   constructor(E, side) { this.E = E; this.side = side; this.P = []; this.N = []; this.C = []; this.I = []; this.iP = []; this.iN = []; this.iI = []; }
-  /** color: a hex, or (localPoint) => hex. o: p, r, s, ink (metres), to: color at the top of a vertical blend, ao: how much the bottom darkens */
+  /** color: a hex, or (localPoint) => hex. o: p, r, s, ink (meters), to: color at the top of a vertical blend, ao: how much the bottom darkens */
   add(geo, color, o = {}) {
     const m = new THREE.Matrix4().compose(V(...(o.p || [0, 0, 0])), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.r || [0, 0, 0]))), typeof o.s === 'number' ? V(o.s, o.s, o.s) : V(...(o.s || [1, 1, 1]))); if (o.m) m.premultiply(o.m);
     const nm = new THREE.Matrix3().getNormalMatrix(m), p = geo.attributes.position, n = geo.attributes.normal, b0 = this.P.length / 3, v = V(), w = V(), c = C3(typeof color === 'function' ? 0xffffff : color), c2 = o.to !== undefined ? C3(o.to) : null, t = C3(0), idx = geo.index ? geo.index.array : null; geo.computeBoundingBox(); const y0 = geo.boundingBox.min.y, yh = geo.boundingBox.max.y - y0 || 1;

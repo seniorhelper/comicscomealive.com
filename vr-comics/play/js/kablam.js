@@ -5,13 +5,13 @@ import { TAU, ease, lerp, clamp, dots, rrect, burst, FONT_T, FONT_B } from './en
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const rnd = (i, k = 1) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
-/** the engine's sky dome prints raw values, so hand it the colour exactly as it should look on screen */
+/** the engine's sky dome prints raw values, so hand it the color exactly as it should look on screen */
 const raw = (hex) => new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
 const YEL = 0xffd21f, RED = 0xe8242a, INK = 0x14121a, SKIN = 0xf8c79c, HAIR = 0xe3a83a, WHITE = 0xffffff, STEEL = 0xc8d3e6, GOLD = 0xffb21c;
 
 // ================================================================ baking: many shapes become one mesh plus one ink outline
 const _c = new THREE.Color(), _p = V(), _n = V(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = V(), _m4 = new THREE.Matrix4();
-/** parts: [geometry, colour | (x, y, z) => colour, { p, r, s, ink }]. Colour functions get the shape's own coordinates. */
+/** parts: [geometry, color | (x, y, z) => color, { p, r, s, ink }]. Color functions get the shape's own coordinates. */
 function bakeGeo(parts, ink0 = 0.01) {
   const pos = [], nor = [], col = [], idx = [], kp = [], ki = [];
   for (const [g, color, o = {}] of parts) {
@@ -28,12 +28,12 @@ function bakeGeo(parts, ink0 = 0.01) {
   const mk = (p, i, more) => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); if (more) { b.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); } b.setIndex(i); return b; };
   return { geo: mk(pos, idx, true), ink: ki.length ? mk(kp, ki, false) : null };
 }
-/** toon paint that reads the baked colours and adds a crisp comic rim light */
+/** toon paint that reads the baked colors and adds a crisp comic rim light */
 function paint(E, rim = [0.10, 0.11, 0.15]) {
   const key = 'pm' + rim.join(), u = E.root.userData; if (u[key]) return u[key];
   const m = E.toon(0xffffff, { vertexColors: true }); const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>\n { float rm = 1.0 - max(dot(normalize(vViewPosition), normal), 0.0); gl_FragColor.rgb += vec3(${rim.map((x) => x.toFixed(3)).join()}) * smoothstep(0.55, 0.62, rm) * (0.35 + 0.65 * smoothstep(-0.1, 0.1, normal.y)); }`); }; m.customProgramCacheKey = () => 'life-' + key; u[key] = m; return m;
 }
-/** flat pictures wait in pencil grey too, then colour in with the rest of the page */
+/** flat pictures wait in pencil gray too, then color in with the rest of the page */
 const lively = (E, m) => { m.onBeforeCompile = (s) => { s.uniforms.uLife = E.skyU.uLife; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uLife;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.rgb = mix(vec3(0.965, 0.94, 0.865) * (0.25 + 0.8 * dot(gl_FragColor.rgb, vec3(0.3, 0.59, 0.11))), gl_FragColor.rgb, uLife);'); }; m.customProgramCacheKey = () => 'lively'; return m; };
 const inkOf = (E) => E.root.userData.inkm || (E.root.userData.inkm = E.flat(INK, { side: THREE.BackSide }));
 function bake(E, parts, o = {}) {
@@ -65,7 +65,7 @@ function stars(E, n = 900, o = {}) {
     fragmentShader: 'varying vec3 vC; varying float vB, vK; uniform float uA; void main(){ vec2 q = abs(gl_PointCoord * 2.0 - 1.0); float dotm = 1.0 - smoothstep(0.55, 1.0, length(q)); float sp = 1.0 - smoothstep(0.42, 0.55, pow(q.x, 0.55) * 0.5 + pow(q.y, 0.55) * 0.5); float a = mix(dotm, sp, vB) * vK * uA; if (a < 0.02) discard; gl_FragColor = vec4(vC, a); }' }));
   m.frustumCulled = false; m.renderOrder = -90; E.root.add(m); E.onUpdate((dt, t) => { u.uT.value = E.reduce ? 0 : t; u.uPx.value = E.inXR ? 2.0 : (E.renderer.domElement.height || 540) / 620; }); return m;
 }
-/** a printed river of far stars and colour across the sky */
+/** a printed river of far stars and color across the sky */
 function milky(E, tilt = 0.6, a = 1) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), pal = ['90,70,220', '200,70,190', '40,130,240', '250,150,120'];
   for (let i = 0; i < 90; i++) { const x = rnd(i, 1) * 1024, y = 256 + (rnd(i, 2) - 0.5) * 130 + 34 * Math.sin(x / 1024 * TAU), r = 40 + rnd(i, 3) * 80; for (const dx of [-1024, 0, 1024]) { const d = g.createRadialGradient(x + dx, y, 2, x + dx, y, r); d.addColorStop(0, `rgba(${pal[i % 4]},.17)`); d.addColorStop(1, `rgba(${pal[i % 4]},0)`); g.fillStyle = d; g.fillRect(x + dx - r, y - r, r * 2, r * 2); } }
@@ -88,7 +88,7 @@ async function earthMap(E) {
     const cl = 0.44 * noise(uu, v, 12, 2) + 0.28 * noise(uu, v, 32, 3) + 0.17 * noise(u, v, 64, 4) + 0.11 * noise(u, v, 128, 5), band = 0.06 * Math.cos(lat * 0.105) * -1; const dry = Math.exp(-(((Math.abs(lat) - 23) / 10) ** 2)) * 0.9 + (w2 - 0.5) * 0.5; out[i * 4] = clamp(A[i] + wob * 90 * (A[i] > 20 && A[i] < 235 ? 1 : 0), 0, 255); out[i * 4 + 1] = clamp(dry * 255, 0, 255); out[i * 4 + 2] = clamp((cl + band) * 255, 0, 255); out[i * 4 + 3] = 255; } if (y % 64 === 0) await E.tick(); }
   const t = new THREE.DataTexture(out, W, H, THREE.RGBAFormat); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; t.userData = { keep: true }; earthTex = t; return t;
 }
-/** a ring of coloured air (or light) around a ball */
+/** a ring of colored air (or light) around a ball */
 function halo(E, ball, R, color, size = 0.22, a = 1) {
   const u = { uO: { value: V() }, uR: { value: R }, uC: { value: new THREE.Color(color) }, uW: { value: size }, uA: { value: a } }, m = new THREE.Mesh(new THREE.SphereGeometry(R * (1 + size * 1.9), 36, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, uniforms: u, vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
     fragmentShader: 'varying vec3 vW; uniform vec3 uO, uC; uniform float uR, uW, uA; void main(){ vec3 d = normalize(vW - cameraPosition), q = uO - cameraPosition; float miss = length(q - d * dot(q, d)) / uR - 1.0; float k = clamp(1.0 - miss / (uW * 1.35), 0.0, 1.0); float s = floor(k * k * 7.0 + 0.5) / 7.0; gl_FragColor = vec4(mix(uC, vec3(1.0), 0.45 * k * k), mix(k * k, s, 0.35) * uA); }' })); ball.add(m); m.renderOrder = -50; E.onUpdate(() => { ball.getWorldPosition(u.uO.value); u.uR.value = R * ball.scale.x; }); return m;
@@ -101,7 +101,7 @@ async function earth(E, p, R, o = {}) {
         vec3 sea = mix(vec3(0.02, 0.17, 0.62), vec3(0.03, 0.42, 0.86), smoothstep(0.08, 0.42, t.r)); sea = mix(sea, vec3(0.08, 0.66, 0.92), smoothstep(0.30, 0.36, t.r)); vec3 gnd = mix(vec3(0.10, 0.52, 0.16), vec3(0.28, 0.68, 0.18), smoothstep(0.25, 0.30, t.g)); gnd = mix(gnd, vec3(0.93, 0.72, 0.33), smoothstep(0.55, 0.60, t.g)); gnd = mix(gnd, vec3(0.94, 0.98, 1.0), smoothstep(0.74, 0.78, lat + (t.g - 0.2) * 0.08)); vec3 c = mix(sea, gnd, land); float coast = 1.0 - smoothstep(0.02, 0.05 + fw, abs(t.r - 0.49)); c = mix(c, vec3(0.02, 0.10, 0.28), coast * 0.55 * uInk);
         float c1 = texture2D(uM, vU + vec2(uT, 0.0)).b, c2 = texture2D(uM, vU + vec2(uT + 0.004, -0.006)).b, cf = fwidth(c1) + 0.006; c *= 1.0 - 0.35 * smoothstep(0.55 - cf, 0.55 + cf, c2); vec3 cl = mix(vec3(0.80, 0.88, 1.0), vec3(1.0), smoothstep(0.59, 0.61, c1)); c = mix(c, cl, smoothstep(0.55 - cf, 0.55 + cf, c1));
         float d = dot(n, uS), l = 0.16 + 0.34 * smoothstep(-0.12, -0.04, d) + 0.26 * smoothstep(0.16, 0.22, d) + 0.24 * smoothstep(0.46, 0.52, d); c *= mix(vec3(0.45, 0.55, 1.0), vec3(1.0), smoothstep(0.2, 0.8, l)) * l * 1.06;
-        float spec = pow(max(dot(reflect(-uS, n), v), 0.0), 26.0); c += (1.0 - land) * vec3(0.6, 0.75, 0.9) * (0.35 * smoothstep(0.25, 0.3, spec) + 0.3 * smoothstep(0.7, 0.75, spec)); float f = pow(1.0 - max(dot(n, v), 0.0), 3.2); c = mix(c, vec3(0.42, 0.80, 1.0), clamp(f * 1.1, 0.0, 0.9) * smoothstep(-0.35, 0.3, d)); c = mix(vec3(0.965, 0.94, 0.865) * (0.2 + 0.85 * dot(c, vec3(0.3, 0.59, 0.11))), c, uLife); gl_FragColor = vec4(c, 1.0); }` }));   // colours above are screen values, like the sky dome
+        float spec = pow(max(dot(reflect(-uS, n), v), 0.0), 26.0); c += (1.0 - land) * vec3(0.6, 0.75, 0.9) * (0.35 * smoothstep(0.25, 0.3, spec) + 0.3 * smoothstep(0.7, 0.75, spec)); float f = pow(1.0 - max(dot(n, v), 0.0), 3.2); c = mix(c, vec3(0.42, 0.80, 1.0), clamp(f * 1.1, 0.0, 0.9) * smoothstep(-0.35, 0.3, d)); c = mix(vec3(0.965, 0.94, 0.865) * (0.2 + 0.85 * dot(c, vec3(0.3, 0.59, 0.11))), c, uLife); gl_FragColor = vec4(c, 1.0); }` }));   // colors above are screen values, like the sky dome
   m.position.set(...p); m.rotation.set(...(o.r || [0, 0, 0])); E.root.add(m); E.onUpdate((dt) => { u.uT.value += dt * 0.0006 * (E.reduce ? 0.4 : 1); }); halo(E, m, R, 0x3aa0ff, o.halo ?? 0.16, 0.95); return m;
 }
 /** the Moon, painted with seas, craters and rays */
@@ -113,7 +113,7 @@ function moon(E, p, R, o = {}) {
   for (let i = 0; i < 130; i++) { const big = i < 12, y = 40 + rnd(i, 6) * 432, r = big ? 18 + rnd(i, 7) * 20 : 3 + rnd(i, 7) * 9, sx = Math.min(2.2, 1 / Math.max(0.35, Math.sin(y / 512 * Math.PI))); wrap(rnd(i, 5) * 1024, r * 3, (x) => { const el = (dx, dy, k, f) => { g.fillStyle = f; g.beginPath(); g.ellipse(x + dx, y + dy, r * k * sx, r * k, 0, 0, TAU); g.fill(); }; if (big && i % 3 === 0) { g.strokeStyle = 'rgba(255,255,250,.55)'; g.lineWidth = 3; for (let a = 0; a < 11; a++) { const q = a / 11 * TAU + i, L = r * (2 + rnd(i * 20 + a) * 1.6); g.beginPath(); g.moveTo(x + Math.cos(q) * r * sx, y + Math.sin(q) * r); g.lineTo(x + Math.cos(q) * L * sx, y + Math.sin(q) * L); g.stroke(); } } el(0, 0, 1.2, '#fffdf2'); el(0, 0, 1, '#a9a4b4'); el(r * 0.14 * sx, r * 0.16, 0.82, '#cfc9cc'); if (big) el(0, 0, 0.16, '#fffdf2'); }); }
   const m = new THREE.Mesh(new THREE.SphereGeometry(R, o.seg || 40, (o.seg || 40) * 0.65 | 0), E.toon(0xffffff, { map: E.tex(c), fog: false })); m.position.set(...p); m.rotation.y = o.yaw ?? 0; E.root.add(m); if (o.halo !== 0) halo(E, m, R, o.glow ?? 0xfff0b8, o.halo ?? 0.3, o.a ?? 0.5); return m;
 }
-/** a comic shooting star: a ribbon of printed colour bands that runs along a path */
+/** a comic shooting star: a ribbon of printed color bands that runs along a path */
 function streak(E, pts, dur, w = 0.12) {
   const cv = new THREE.CatmullRomCurve3(pts), u = { uK: { value: 0 } }, m = new THREE.Mesh(new THREE.TubeGeometry(cv, 48, w, 6), new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, fog: false, vertexShader: 'varying float vU; uniform float uK; void main(){ vU = uv.x; float b = clamp((uK - vU) / 0.45, 0.0, 1.0); vec3 c = position - normal * ' + w.toFixed(3) + '; float far = max(1.0, -(modelViewMatrix * vec4(c, 1.0)).z / 6.0); vec3 q = c + normal * ' + w.toFixed(3) + ' * (1.0 - b) * far; gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 1.0); }', fragmentShader: 'varying float vU; uniform float uK; void main(){ float b = (uK - vU) / 0.45; if (b < 0.0 || b > 1.0 || vU > 0.999) discard; vec3 c = b < 0.12 ? vec3(1.0, 1.0, 0.9) : b < 0.34 ? vec3(1.0, 0.86, 0.15) : b < 0.6 ? vec3(1.0, 0.48, 0.2) : b < 0.82 ? vec3(0.95, 0.3, 0.65) : vec3(0.4, 0.45, 1.0); gl_FragColor = vec4(c, 1.0 - b * b); }' }));
   m.frustumCulled = false; E.root.add(m); return { curve: cv, run: E.tween(dur, (k) => { u.uK.value = k * 1.45; }, ease.lin).then(() => E.drop(m)) };
@@ -160,7 +160,7 @@ function pod(E, o = {}) {
   // the Very Big Ladder and the wheels that hold on to it
   if (o.ladder !== false) { const w = [], LX = -2.75, LZ = -3.7; for (const s of [-1, 1]) w.push([box(0.13, 120, 0.13), 0xb5713c, { p: [LX + s * 0.42, 0, LZ + s * 0.3], r: [0, -0.62, 0] }]); bake(E, w, { ink: 0.014 }); const rung = many(E, [[cyl(0.045, 0.045, 0.96, 6).rotateZ(Math.PI / 2), 0xd8935a, { r: [0, -0.62, 0] }]], 80, { ink: 0.012 }); for (let i = 0; i < 80; i++) rung.set(i, LX, (i - 32) * 0.62, LZ); P.rungs = rung; }
   bake(E, [[box(0.16, 0.12, 1.5), 0x2f49c9, { p: [-2.0, -0.06, -2.78], r: [0, 0.64, 0] }], [cyl(0.2, 0.2, 0.12, 18), RED, { p: [-2.42, 0.0, -3.42], r: [0, -0.62, Math.PI / 2] }], [cyl(0.08, 0.08, 0.16, 12), GOLD, { p: [-2.4, 0.0, -3.4], r: [0, -0.62, Math.PI / 2] }]], { parent: g });
-  // steady climb: v is metres a second, h is how far the world has slid down
+  // steady climb: v is meters a second, h is how far the world has slid down
   P.v = 0; P.want = 0; P.h = 0; E.onUpdate((dt) => { P.v += clamp(P.want - P.v, -0.25 * dt, 0.25 * dt); P.dh = P.v * dt; P.h += P.dh; if (P.rungs) P.rungs.position.y = -(P.h % 0.62); }); P.go = (v) => { P.want = v * (E.reduce ? 0.5 : 1); }; P.cruise = (v) => { P.go(v); P.v = P.want; };
   return P;
 }
